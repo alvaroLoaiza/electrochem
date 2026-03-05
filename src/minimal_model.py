@@ -25,7 +25,7 @@ Vapp = 0.1         # set to 0 first; later try e.g. 0.1
 dphidx = -Vapp / L # uniform field
 
 # ---------- applied current (galvanostatic starter) ----------
-i_app = 0.0        # A/m^2; start with 0, then try e.g. 50
+i_app = 50        # A/m^2; start with 0, then try e.g. 50
 
 # Boundary fluxes (mol/m^2/s)
 JH_left  = -(i_app / F)
@@ -150,6 +150,7 @@ imageio.mimsave("evolution.gif", images, duration=0.5)
 
 os.makedirs("frames", exist_ok=True)
 
+"""""
 for k, tk in enumerate(sol.t):
     fig, ax = plt.subplots()
     cH  = sol.y[:Nx, k]
@@ -164,3 +165,5 @@ for k, tk in enumerate(sol.t):
 
     fig.savefig(f"frames/frame_{k:03d}.png", dpi=300)
     plt.close(fig)
+
+    """
