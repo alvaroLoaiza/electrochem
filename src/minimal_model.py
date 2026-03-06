@@ -10,7 +10,7 @@ R = 8.314462618
 T = 298.15
 
 # ---------- domain ----------
-L = 50e-6          # 50 microns
+L = 250e-6          # 50 microns
 Nx = 301
 x = np.linspace(0, L, Nx)
 dx = x[1] - x[0]
@@ -25,7 +25,7 @@ Vapp = 0.1         # set to 0 first; later try e.g. 0.1
 dphidx = -Vapp / L # uniform field
 
 # ---------- applied current (galvanostatic starter) ----------
-i_app = 50        # A/m^2; start with 0, then try e.g. 50
+i_app = 0        # A/m^2; start with 0, then try e.g. 50
 
 # Boundary fluxes (mol/m^2/s)
 JH_left  = -(i_app / F)
@@ -84,8 +84,15 @@ def rhs(t, y):
     return np.hstack([dcH_dt, dcLi_dt])
 
 # ---------- integrate ----------
-t_end = 5.0
-sol = solve_ivp(rhs, (0, t_end), y0, method="BDF", t_eval=np.linspace(0, t_end, 6))
+
+
+
+t_end = 10.0
+
+# sol = solve_ivp(rhs, (0, t_end), y0, method="BDF", t_eval=np.linspace(0, t_end, 10))
+
+t_eval = np.arange(0, t_end + 1, 1.0)   # 0 to 10 inclusive
+sol = solve_ivp(rhs, (0, t_end), y0, method="BDF", t_eval=t_eval)
 
 # ---------- plot snapshots ----------
 
@@ -167,3 +174,39 @@ for k, tk in enumerate(sol.t):
     plt.close(fig)
 
     """
+
+# --- compute global limits first ---
+cH_all  = sol.y[:Nx, :]
+cLi_all = sol.y[Nx:, :]
+
+ymin = min(cH_all.min(), cLi_all.min())
+ymax = max(cH_all.max(), cLi_all.max())
+
+# optional padding so curves don't touch borders
+pad = 0.05 * (ymax - ymin)
+ymin -= pad
+ymax += pad
+
+
+# --- plotting loop ---
+for k, tk in enumerate(sol.t):
+
+    fig, ax = plt.subplots()
+
+    cH  = sol.y[:Nx, k]
+    cLi = sol.y[Nx:, k]
+
+    ax.plot(x*1e6, cH, label="c_H+")
+    ax.plot(x*1e6, cLi, label="c_Li+")
+
+    ax.set_xlabel("x (m^-6)")
+    ax.set_ylabel("Concentration (mol/m^3)")
+    ax.set_title(f"t = {tk:.2f} s")
+
+    # fixed axis scale
+    ax.set_ylim(ymin, ymax)
+
+    ax.legend()
+
+    fig.savefig(f"frames/frame_{k:03d}.png", dpi=300)
+    plt.close(fig)
