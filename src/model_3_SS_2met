@@ -28,11 +28,11 @@ DLi  = 5e-11         # m^2/s
 DBF4 = 1e-9          # m^2/s
 
 # ---------- electric field ----------
-Vapp = 0.1           # V
+Vapp = 0           # V
 dphidx = -Vapp / L   # imposed uniform field
 
 # ---------- applied current ----------
-i_app = 0.0          # A/m^2
+i_app = 0          # A/m^2
 
 # Boundary fluxes (mol/m^2/s)
 JH_left   = -(i_app / F)
