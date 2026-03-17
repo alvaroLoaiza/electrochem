@@ -32,7 +32,7 @@ Vapp = 0           # V
 dphidx = -Vapp / L   # imposed uniform field
 
 # ---------- applied current ----------
-i_app = 0          # A/m^2
+i_app = 1.0          # A/m^2
 
 # Boundary fluxes (mol/m^2/s)
 JH_left   = -(i_app / F)

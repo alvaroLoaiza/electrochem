@@ -1,0 +1,309 @@
+import numpy as np
+from scipy.integrate import solve_ivp
+import matplotlib.pyplot as plt
+import os
+
+# ---------- output directory ----------
+output_dir = "SS_face_flux"
+os.makedirs(output_dir, exist_ok=True)
+
+# ---------- constants ----------
+F = 96485.3329       # C/mol
+R = 8.314462618      # J/mol/K
+T = 298.15           # K
+
+# ---------- domain ----------
+L = 250e-6           # m
+Nx = 301
+x = np.linspace(0, L, Nx)
+dx = x[1] - x[0]
+x_face = np.linspace(0, L, Nx + 1)
+
+# ---------- species params ----------
+zH, zLi, zBF4 = +1, +1, -1
+
+DH   = 5e-9          # m^2/s
+DLi  = 5e-11         # m^2/s
+DBF4 = 1e-9          # m^2/s
+
+# ---------- electric field ----------
+Vapp = 0.0           # V
+dphidx = -Vapp / L if L != 0 else 0.0
+
+# ---------- applied current ----------
+i_app = 1.0          # A/m^2
+
+# Boundary fluxes (mol/m^2/s)
+JH_left   = -(i_app / F)
+JH_right  = +(i_app / F)
+
+JLi_left  = 0.0
+JLi_right = 0.0
+
+JBF4_left  = 0.0
+JBF4_right = 0.0
+
+# ---------- initial conditions ----------
+cH0   = 1000.0       # mol/m^3
+cLi0  = 1000.0       # mol/m^3
+cBF40 = 2000.0       # mol/m^3
+
+y0 = np.hstack([
+    np.full(Nx, cH0),
+    np.full(Nx, cLi0),
+    np.full(Nx, cBF40)
+])
+
+# ---------- case label ----------
+case_tag = f"V{Vapp:.3f}_I{i_app:.3f}".replace(".", "p")
+
+# ---------- face flux ----------
+def face_flux(c, D, z):
+    """
+    Interior face fluxes J_{j+1/2}, array length Nx-1
+    """
+    c_face = 0.5 * (c[1:] + c[:-1])
+    dc_dx_face = (c[1:] - c[:-1]) / dx
+    J_face = -D * dc_dx_face - (z * D * F / (R * T)) * c_face * dphidx
+    return J_face
+
+def full_face_flux(c, D, z, J_left, J_right):
+    """
+    Full face flux array, length Nx+1
+    face 0   = left boundary
+    face Nx  = right boundary
+    faces 1..Nx-1 = interior faces
+    """
+    J = np.zeros(Nx + 1)
+    J[0] = J_left
+    J[-1] = J_right
+    J[1:Nx] = face_flux(c, D, z)
+    return J
+
+# ---------- RHS ----------
+def rhs(t, y):
+    cH   = y[:Nx].copy()
+    cLi  = y[Nx:2*Nx].copy()
+    cBF4 = y[2*Nx:].copy()
+
+    JH   = full_face_flux(cH,   DH,   zH,   JH_left,   JH_right)
+    JLi  = full_face_flux(cLi,  DLi,  zLi,  JLi_left,  JLi_right)
+    JBF4 = full_face_flux(cBF4, DBF4, zBF4, JBF4_left, JBF4_right)
+
+    dcH_dt   = -(JH[1:]   - JH[:-1])   / dx
+    dcLi_dt  = -(JLi[1:]  - JLi[:-1])  / dx
+    dcBF4_dt = -(JBF4[1:] - JBF4[:-1]) / dx
+
+    return np.hstack([dcH_dt, dcLi_dt, dcBF4_dt])
+
+# ---------- pseudo-transient march ----------
+t_chunk = 1.0
+max_time = 500.0
+
+# relative tolerances
+tol_rate_rel = 1e-4
+tol_delta_rel = 1e-4
+
+# optional absolute floors
+tol_rate_abs = 1e-8
+tol_delta_abs = 1e-8
+
+t0 = 0.0
+y_current = y0.copy()
+
+times = []
+max_rates = []
+max_deltas = []
+rel_rates = []
+rel_deltas = []
+
+converged = False
+
+while t0 < max_time:
+    y_previous = y_current.copy()
+
+    sol = solve_ivp(
+        rhs,
+        (t0, t0 + t_chunk),
+        y_current,
+        method="BDF",
+        t_eval=[t0 + t_chunk]
+    )
+
+    y_current = sol.y[:, -1]
+    t0 = sol.t[-1]
+
+    dydt = rhs(t0, y_current)
+
+    max_rate = np.max(np.abs(dydt))
+    max_delta = np.max(np.abs(y_current - y_previous))
+
+    scale_c = max(np.max(np.abs(y_current)), 1.0)
+    rel_rate = max_rate / scale_c
+    rel_delta = max_delta / scale_c
+
+    times.append(t0)
+    max_rates.append(max_rate)
+    max_deltas.append(max_delta)
+    rel_rates.append(rel_rate)
+    rel_deltas.append(rel_delta)
+
+    print(
+        f"t = {t0:.2f} s   "
+        f"max|dc/dt| = {max_rate:.3e} mol/m^3/s   "
+        f"max|Δc| = {max_delta:.3e} mol/m^3   "
+        f"rel|dc/dt| = {rel_rate:.3e} 1/s   "
+        f"rel|Δc| = {rel_delta:.3e}"
+    )
+
+    # practical convergence: relative OR absolute
+    if ((rel_rate < tol_rate_rel) and (rel_delta < tol_delta_rel)) or \
+       ((max_rate < tol_rate_abs) and (max_delta < tol_delta_abs)):
+        converged = True
+        print("\nOperational convergence reached.")
+        break
+
+if not converged:
+    print("\nWarning: operational convergence not reached within max_time.")
+
+print(f"Final max|dc/dt|  = {max_rate:.3e} mol/m^3/s")
+print(f"Final max|Δc|     = {max_delta:.3e} mol/m^3")
+print(f"Final rel|dc/dt|  = {rel_rate:.3e} 1/s")
+print(f"Final rel|Δc|     = {rel_delta:.3e}")
+
+# ---------- extract final state ----------
+cH_raw   = y_current[:Nx]
+cLi_raw  = y_current[Nx:2*Nx]
+cBF4_raw = y_current[2*Nx:]
+
+cH   = cH_raw / 1000.0
+cLi  = cLi_raw / 1000.0
+cBF4 = cBF4_raw / 1000.0
+
+# ---------- titles ----------
+if converged:
+    profile_title = f"Operationally Converged Profiles at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    total_title   = f"Total Concentration at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    charge_title  = f"Charge Density at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    flux_title    = f"Flux Profiles at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+else:
+    profile_title = f"Profiles at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    total_title   = f"Total Concentration at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    charge_title  = f"Charge Density at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+    flux_title    = f"Flux Profiles at t={t0:.1f} s\nV={Vapp} V, i={i_app} A/m^2"
+
+# ---------- concentration profiles ----------
+plt.figure(figsize=(8, 5))
+plt.plot(x * 1e6, cH,   label="H+")
+plt.plot(x * 1e6, cLi,  label="Li+")
+plt.plot(x * 1e6, cBF4, label="BF4-")
+plt.xlabel("x (microns)")
+plt.ylabel("Concentration (M)")
+plt.title(profile_title)
+plt.legend()
+plt.tight_layout()
+plt.savefig(f"{output_dir}/SS_profiles_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- total concentration ----------
+c_total = cH + cLi + cBF4
+
+plt.figure(figsize=(8, 5))
+plt.plot(x * 1e6, c_total)
+plt.xlabel("x (microns)")
+plt.ylabel("Total concentration (M)")
+plt.title(total_title)
+plt.tight_layout()
+plt.savefig(f"{output_dir}/total_concentration_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- charge density ----------
+rho = F * (zH * cH_raw + zLi * cLi_raw + zBF4 * cBF4_raw)
+
+plt.figure(figsize=(8, 5))
+plt.plot(x * 1e6, rho)
+plt.xlabel("x (microns)")
+plt.ylabel("Charge density (C/m^3)")
+plt.title(charge_title)
+plt.tight_layout()
+plt.savefig(f"{output_dir}/charge_density_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- flux profiles ----------
+JH_ss   = full_face_flux(cH_raw,   DH,   zH,   JH_left,   JH_right)
+JLi_ss  = full_face_flux(cLi_raw,  DLi,  zLi,  JLi_left,  JLi_right)
+JBF4_ss = full_face_flux(cBF4_raw, DBF4, zBF4, JBF4_left, JBF4_right)
+
+plt.figure(figsize=(8, 5))
+plt.plot(x_face * 1e6, JH_ss,   label="J_H+")
+plt.plot(x_face * 1e6, JLi_ss,  label="J_Li+")
+plt.plot(x_face * 1e6, JBF4_ss, label="J_BF4-")
+plt.xlabel("x (microns)")
+plt.ylabel("Flux (mol/m^2/s)")
+plt.title(flux_title)
+plt.legend()
+plt.tight_layout()
+plt.savefig(f"{output_dir}/flux_profiles_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- absolute convergence metric 1 ----------
+plt.figure(figsize=(8, 5))
+if np.all(np.array(max_rates) > 0):
+    plt.semilogy(times, max_rates, 'o-')
+else:
+    plt.plot(times, max_rates, 'o-')
+plt.xlabel("Time (s)")
+plt.ylabel("max |dc/dt| (mol/m^3/s)")
+plt.title(f"Absolute Metric 1: max|dc/dt|\nV={Vapp} V, i={i_app} A/m^2")
+plt.tight_layout()
+plt.savefig(f"{output_dir}/convergence_rate_abs_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- absolute convergence metric 2 ----------
+plt.figure(figsize=(8, 5))
+if np.all(np.array(max_deltas) > 0):
+    plt.semilogy(times, max_deltas, 'o-')
+else:
+    plt.plot(times, max_deltas, 'o-')
+plt.xlabel("Time (s)")
+plt.ylabel("max |Δc| (mol/m^3)")
+plt.title(f"Absolute Metric 2: max|Δc| per {t_chunk:.1f} s chunk\nV={Vapp} V, i={i_app} A/m^2")
+plt.tight_layout()
+plt.savefig(f"{output_dir}/convergence_delta_abs_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- relative convergence metric 1 ----------
+plt.figure(figsize=(8, 5))
+if np.all(np.array(rel_rates) > 0):
+    plt.semilogy(times, rel_rates, 'o-')
+else:
+    plt.plot(times, rel_rates, 'o-')
+plt.xlabel("Time (s)")
+plt.ylabel("rel |dc/dt| (1/s)")
+plt.title(f"Relative Metric 1: max|dc/dt| / max|c|\nV={Vapp} V, i={i_app} A/m^2")
+plt.tight_layout()
+plt.savefig(f"{output_dir}/convergence_rate_rel_{case_tag}.png", dpi=300)
+plt.close()
+
+# ---------- relative convergence metric 2 ----------
+plt.figure(figsize=(8, 5))
+if np.all(np.array(rel_deltas) > 0):
+    plt.semilogy(times, rel_deltas, 'o-')
+else:
+    plt.plot(times, rel_deltas, 'o-')
+plt.xlabel("Time (s)")
+plt.ylabel("rel |Δc|")
+plt.title(f"Relative Metric 2: max|Δc| / max|c|\nV={Vapp} V, i={i_app} A/m^2")
+plt.tight_layout()
+plt.savefig(f"{output_dir}/convergence_delta_rel_{case_tag}.png", dpi=300)
+plt.close()
+
+print("\nSaved files:")
+print(f"  {output_dir}/SS_profiles_{case_tag}.png")
+print(f"  {output_dir}/total_concentration_{case_tag}.png")
+print(f"  {output_dir}/charge_density_{case_tag}.png")
+print(f"  {output_dir}/flux_profiles_{case_tag}.png")
+print(f"  {output_dir}/convergence_rate_abs_{case_tag}.png")
+print(f"  {output_dir}/convergence_delta_abs_{case_tag}.png")
+print(f"  {output_dir}/convergence_rate_rel_{case_tag}.png")
+print(f"  {output_dir}/convergence_delta_rel_{case_tag}.png")
