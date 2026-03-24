@@ -22,7 +22,7 @@ eps = eps_r * eps0
 
 # ---------- domain ----------
 L = 250e-6
-Nx = 1000
+Nx = 500
 x = np.linspace(0.0, L, Nx)
 dx = x[1] - x[0]
 
@@ -47,11 +47,11 @@ JBF4_left = JBF4_right = 0.0
 JSO4_left = JSO4_right = 0.0
 
 # ---------- initial conditions ----------
-# 1 M H+, 1 M Li+, 1 M BF4-, 0.5 M SO4^2-
-cH0   = 1000.0
-cLi0  = 1000.0
-cBF40 = 1000.0
-cSO40 = 500.0
+# 1 mM H+, 1 mM Li+, 1 mM BF4-, 0.5 mM SO4^2-
+cH0   = 1.0
+cLi0  = 1.0
+cBF40 = 1.0
+cSO40 = 0.5
 
 y0 = np.hstack([
     np.full(Nx, cH0),
