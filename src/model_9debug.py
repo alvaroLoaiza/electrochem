@@ -31,6 +31,7 @@ T = 298.15
 mode = "charge"   # "charge" or "discharge"
 i_app = 0.02      # A/m^2
 
+"""
 if mode.lower() == "charge":
     JH_left = -i_app / F
     JLi_right = -i_app / F
@@ -40,6 +41,9 @@ elif mode.lower() == "discharge":
 else:
     raise ValueError("mode must be 'charge' or 'discharge'")
 
+"""
+JLi_right = 0.0
+JH_left = 0.0
 JH_right = 0.0
 JLi_left = 0.0
 JBF4_left = 0.0
@@ -191,8 +195,8 @@ def rhs(t, y):
     return out
 
 # ---------- pseudo-transient march ----------
-t_chunk = 0.5
-max_time = 100.0
+t_chunk = 1
+max_time = 500.0
 min_time = 5.0
 
 tol_rate_rel = 1e-4
@@ -279,6 +283,24 @@ cH_raw   = np.maximum(y_current[:Nx], c_floor)
 cLi_raw  = np.maximum(y_current[Nx:2*Nx], c_floor)
 cBF4_raw = np.maximum(y_current[2*Nx:3*Nx], c_floor)
 cSO4_raw = np.maximum(y_current[3*Nx:], c_floor)
+
+# ---------- sample concentrations at specific positions ----------
+x_targets_um = [35, 80, 100]
+x_targets = [xi * 1e-6 for xi in x_targets_um]
+
+print("\nConcentrations at selected positions:\n")
+
+for xi_um, xi in zip(x_targets_um, x_targets):
+    idx = np.argmin(np.abs(x - xi))
+
+    print(f"x = {xi_um} μm (node {idx}, actual {x[idx]*1e6:.2f} μm):")
+
+    print(f"  H+   = {cH_raw[idx]/1000:.6f} M")
+    print(f"  Li+  = {cLi_raw[idx]/1000:.6f} M")
+    print(f"  BF4- = {cBF4_raw[idx]/1000:.6f} M")
+    print(f"  SO4^2- = {cSO4_raw[idx]/1000:.6f} M")
+    print("")
+
 
 phi_final = solve_poisson(cH_raw, cLi_raw, cBF4_raw, cSO4_raw)
 dphidx_final = grad_node(phi_final)
