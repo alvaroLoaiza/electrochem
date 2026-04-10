@@ -43,7 +43,7 @@ import os
 import imageio.v2 as imageio
 
 # ---------- output directory ----------
-output_dir = "EN_mod6_piecewiseSO4_H2restrained_stable"
+output_dir = "EN_mod6_SO3piece_H2restrained_stable_charged SML-h,l"
 frames_dir = os.path.join(output_dir, "frames")
 os.makedirs(output_dir, exist_ok=True)
 os.makedirs(frames_dir, exist_ok=True)
@@ -104,13 +104,14 @@ def M_to_molm3(c_M):
 
 # ---------- numerical guards ----------
 c_floor = 1.0
-den_floor = 1e-8
+c_cap = 2.0e4
+den_floor = 1e-4
 
 # field / flux stabilization
-dphi_clip = 1e2
-migr_clip = 1e2
-flux_clip = 1e3
-rhs_clip = 1e5
+dphi_clip = 30.0
+migr_clip = 20.0
+flux_clip = 100.0
+rhs_clip = 1e4
 
 # tiny sulfate background outside SML-B
 cSO4_bg_M = 1e-5
@@ -176,8 +177,10 @@ cH2_C_M      = 1e-8
 
 # ---------- fixed charges ----------
 # reduced fixed negative groups
-cfix_H_M  = 0.020
-cfix_Li_M = 0.020
+
+#test with 0 // change later
+cfix_H_M  = 0.005
+cfix_Li_M = 0.005
 
 cfix_H = np.zeros(Nx)
 cfix_Li = np.zeros(Nx)
@@ -223,10 +226,10 @@ case_tag = f"{mode}_Ireq{i_app_request:.4f}".replace(".", "p")
 
 # ---------- helpers ----------
 def unpack_state(y):
-    cH = np.maximum(y[:Nx], c_floor)
-    cLi = np.maximum(y[Nx:2*Nx], c_floor)
-    cBF4 = np.maximum(y[2*Nx:3*Nx], c_floor)
-    cH2 = np.maximum(y[3*Nx:4*Nx], c_floor)
+    cH = np.clip(y[:Nx], c_floor, c_cap)
+    cLi = np.clip(y[Nx:2*Nx], c_floor, c_cap)
+    cBF4 = np.clip(y[2*Nx:3*Nx], c_floor, c_cap)
+    cH2 = np.clip(y[3*Nx:4*Nx], c_floor, c_cap)
     return cH, cLi, cBF4, cH2
 
 def compute_SO4_from_EN(cH, cLi, cBF4):
@@ -237,13 +240,13 @@ def compute_SO4_from_EN(cH, cLi, cBF4):
     - In SML-B: compute SO4^2- from electrolyte EN
     - In SML-H and SML-Li: keep SO4^2- at tiny background only
     """
-    cSO4 = np.full(Nx, cSO4_bg)
+    cSO4 = np.clip(np.full(Nx, cSO4_bg), c_floor, c_cap)
 
     # In SML-B:
     # cH + cLi - cBF4 - 2*cSO4 = 0
     # => cSO4 = 0.5*(cH + cLi - cBF4)
     cSO4_B = 0.5 * (cH[mask_B] + cLi[mask_B] - cBF4[mask_B])
-    cSO4[mask_B] = np.maximum(cSO4_B, c_floor)
+    cSO4[mask_B] = np.clip(cSO4_B, c_floor, c_cap)
 
     return cSO4
 
@@ -336,7 +339,7 @@ def compute_dphi_dx_face(cH, cLi, cBF4, cSO4, i_target):
         + (zSO4**2) * DSO4_face * cSO4f
     )
 
-    den = np.maximum(den, den_floor)
+    den = np.maximum(den, den_floor + 1e-12)
     dphi_dx = -(R * T / F) * num / den
     dphi_dx = np.nan_to_num(dphi_dx, nan=0.0, posinf=dphi_clip, neginf=-dphi_clip)
     return np.clip(dphi_dx, -dphi_clip, dphi_clip)
@@ -349,11 +352,16 @@ def reconstruct_phi_from_field(dphi_dx_face, phi0=0.0):
     return np.nan_to_num(phi, nan=0.0, posinf=0.0, neginf=0.0)
 
 def face_flux_from_field(c, D_face, z, dphi_dx_face):
-    c = np.maximum(c, c_floor)
+    c = np.clip(c, c_floor, c_cap)
     dc_dx_face = grad_face(c)
-    c_face = face_average(c)
 
-    migr = (z * D_face * F / (R * T)) * c_face * dphi_dx_face
+    c_face = np.clip(face_average(c), c_floor, c_cap)
+    E_face = np.clip(dphi_dx_face, -dphi_clip, dphi_clip)
+
+    pref = z * D_face * F / (R * T)
+
+
+    migr = pref * c_face * E_face
     migr = np.nan_to_num(migr, nan=0.0, posinf=migr_clip, neginf=-migr_clip)
     migr = np.clip(migr, -migr_clip, migr_clip)
 
@@ -362,7 +370,7 @@ def face_flux_from_field(c, D_face, z, dphi_dx_face):
     return np.clip(J, -flux_clip, flux_clip)
 
 def face_flux_neutral(c, D_face):
-    c = np.maximum(c, c_floor)
+    c = np.clip(c, c_floor, c_cap)
     dc_dx_face = grad_face(c)
     J = -D_face * dc_dx_face
     J = np.nan_to_num(J, nan=0.0, posinf=flux_clip, neginf=-flux_clip)
@@ -423,7 +431,7 @@ for i in range(nvar):
 jac_sparsity = jac_sparsity.tocsr()
 
 # ---------- time stepping ----------
-t_chunk = 0.2
+t_chunk = 0.5
 max_time = 200.0
 
 saved_states = []
@@ -442,12 +450,13 @@ while t0 < max_time:
         rhs,
         (t0, t0 + t_chunk),
         y_current,
-        method="BDF",
+        method="Radau",
         t_eval=[t0 + t_chunk],
         atol=1e-7,
         rtol=1e-5,
-        jac_sparsity=jac_sparsity,
+        #jac_sparsity=jac+sparsity,
         max_step=0.05,
+      # first_step=1e-6,
     )
 
     if not sol_chunk.success:
@@ -456,7 +465,7 @@ while t0 < max_time:
         break
 
     y_current = sol_chunk.y[:, -1].copy()
-    y_current = np.maximum(y_current, c_floor)
+    y_current = np.clip(y_current, c_floor, c_cap)
     t0 = sol_chunk.t[-1]
 
     saved_states.append(y_current.copy())
@@ -476,7 +485,7 @@ while t0 < max_time:
     )
 
     print(
-        f"t = {t0:.1f} s   "
+        f"t = {t0:.2f} s   "
         f"i_act = {i_mag:.3e} A/m^2   "
         f"iH_lim = {iH_lim:.3e}   "
         f"iLi_lim = {iLi_lim:.3e}   "
