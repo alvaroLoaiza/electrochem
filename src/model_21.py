@@ -37,7 +37,7 @@ import os
 import imageio.v2 as imageio
 
 # ---------- output directory ----------
-output_dir = "EN_mod7_dynamicSO4_fixedcharges_transport"
+output_dir = "EN_21_charge"
 frames_dir = os.path.join(output_dir, "frames")
 os.makedirs(output_dir, exist_ok=True)
 os.makedirs(frames_dir, exist_ok=True)
@@ -50,7 +50,7 @@ T = 298.15
 
 # ---------- operating mode ----------
 mode = "charge"          # "charge" or "discharge"
-i_app_request = 0.05     # A/m^2
+i_app_request = 0.1     # A/m^2
 
 # ---------- Butler-Volmer parameters ----------
 # left: H+ + e- <-> 1/2 H2
