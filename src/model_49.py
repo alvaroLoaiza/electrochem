@@ -1,6 +1,3 @@
-
-
-
 # model_49.py
 # Refactored model_46 — all physics wrapped in run_simulation().
 # Can be used standalone (run directly) or imported by cycle_runner.py.
@@ -380,9 +377,14 @@ def run_simulation(
 
     save_end_state(output_dir, cH, cLi, cBF4, cSO4, cH2, Q_Li_remain, Q_H2_stored, t)
 
-    mAh_Li    = mol_Li     * F / 3600 * 10
-    mAh_H     = mol_H      * F / 3600 * 10
-    mAh_total = mol_charge * F / 3600 * 10
+    # Correct unit conversion: mol/m² × C/mol ÷ s/hr ÷ cm²/m² × mA/A
+    # mol/m² × F [C/mol] = C/m²
+    # C/m² ÷ 3600 [s/hr] = Ah/m²
+    # Ah/m² ÷ 10000 [cm²/m²] × 1000 [mA/A] = mAh/cm²
+    # net factor: F / 3600 / 10000 * 1000 = F / 3600 / 10
+    mAh_Li    = mol_Li     * F / 3600 / 10
+    mAh_H     = mol_H      * F / 3600 / 10
+    mAh_total = mol_charge * F / 3600 / 10
 
     if verbose:
         print(f"\n  Stop: {stop_reason}")
