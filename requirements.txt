@@ -37,6 +37,7 @@ pyparsing
 python-dateutil
 pytz
 pyzmq
+reportlab
 scikit-learn
 scipy
 seaborn
