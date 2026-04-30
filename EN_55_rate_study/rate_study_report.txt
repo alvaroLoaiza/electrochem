@@ -1,0 +1,107 @@
+========================================================================
+  EN_55 RATE CAPABILITY STUDY
+  Generated : 2026-04-29 17:25
+  x_max     : 0.001
+========================================================================
+
+SUMMARY TABLE
+------------------------------------------------------------------------
+   i(A/m2)       Q_chg       Q_dis      CE%  V_dis_mean   eta_H_min  Charge stop
+  --------------------------------------------------------------------
+      0.10     0.00266     0.00265    99.9%       2.956V        0.0mV  V_charge > 4.5V (V=4.500V)
+      0.25     0.00266     0.00238    89.5%       2.970V    -1460.8mV  V_charge > 4.5V (V=4.500V)
+      0.50     0.00266     0.00219    82.6%       2.976V     -385.9mV  V_charge > 4.5V (V=4.500V)
+      1.00     0.00266     0.00232    87.5%       2.971V     -180.4mV  V_charge > 4.5V (V=4.500V)
+      2.00     0.00266     0.00259    97.6%       2.960V     -178.7mV  V_charge > 4.5V (V=4.500V)
+      3.00     0.00266     0.00266    99.9%       2.952V     -155.4mV  V_charge > 4.5V (V=4.500V)
+      5.00     0.00266     0.00266    99.9%       2.953V     -178.3mV  V_charge > 4.5V (V=4.500V)
+
+PER-RATE DETAIL
+------------------------------------------------------------------------
+
+i_app = 0.1 A/m^2
+  Charge   : 0.002656 mAh/cm^2
+  Discharge: 0.002653 mAh/cm^2
+  CE       : 99.90%
+  Duration : charge=956.1s  discharge=955.2s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[H2 storage empty]
+  V charge : mean=4.356V  max=4.499V
+  V disch  : mean=2.956V  min=2.708V
+  eta SLM-H: min=0.0mV  max=166139.4mV  mean=83661.3mV
+  eta SLM-B: min=95300.3mV  max=159037.6mV  mean=128695.5mV
+  SOC_Li   : end-of-charge=0.90%  end-of-discharge=99.90%
+
+i_app = 0.25 A/m^2
+  Charge   : 0.002655 mAh/cm^2
+  Discharge: 0.002377 mAh/cm^2
+  CE       : 89.53%
+  Duration : charge=382.4s  discharge=342.4s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  V charge : mean=4.356V  max=4.500V
+  V disch  : mean=2.970V  min=2.880V
+  eta SLM-H: min=-1460.8mV  max=0.0mV  mean=-909.4mV
+  eta SLM-B: min=-1339.0mV  max=-817.4mV  mean=-1089.5mV
+  SOC_Li   : end-of-charge=0.92%  end-of-discharge=89.63%
+
+i_app = 0.5 A/m^2
+  Charge   : 0.002656 mAh/cm^2
+  Discharge: 0.002194 mAh/cm^2
+  CE       : 82.61%
+  Duration : charge=191.2s  discharge=157.9s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  V charge : mean=4.355V  max=4.499V
+  V disch  : mean=2.976V  min=2.902V
+  eta SLM-H: min=-385.9mV  max=0.0mV  mean=-300.1mV
+  eta SLM-B: min=-318.1mV  max=-183.6mV  mean=-252.1mV
+  SOC_Li   : end-of-charge=0.91%  end-of-discharge=82.76%
+
+i_app = 1.0 A/m^2
+  Charge   : 0.002656 mAh/cm^2
+  Discharge: 0.002324 mAh/cm^2
+  CE       : 87.50%
+  Duration : charge=95.6s  discharge=83.7s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  V charge : mean=4.355V  max=4.499V
+  V disch  : mean=2.971V  min=2.887V
+  eta SLM-H: min=-180.4mV  max=55.3mV  mean=-100.0mV
+  eta SLM-B: min=78.2mV  max=83.6mV  mean=81.6mV
+  SOC_Li   : end-of-charge=0.88%  end-of-discharge=87.61%
+
+i_app = 2.0 A/m^2
+  Charge   : 0.002658 mAh/cm^2
+  Discharge: 0.002593 mAh/cm^2
+  CE       : 97.58%
+  Duration : charge=47.8s  discharge=46.7s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  V charge : mean=4.354V  max=4.497V
+  V disch  : mean=2.960V  min=2.831V
+  eta SLM-H: min=-178.7mV  max=11.8mV  mean=-108.0mV
+  eta SLM-B: min=30.4mV  max=51.3mV  mean=43.6mV
+  SOC_Li   : end-of-charge=0.84%  end-of-discharge=97.60%
+
+i_app = 3.0 A/m^2
+  Charge   : 0.002658 mAh/cm^2
+  Discharge: 0.002656 mAh/cm^2
+  CE       : 99.90%
+  Duration : charge=31.9s  discharge=31.9s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[H2 storage empty]
+  V charge : mean=4.355V  max=4.496V
+  V disch  : mean=2.952V  min=2.703V
+  eta SLM-H: min=-155.4mV  max=146.0mV  mean=-53.3mV
+  eta SLM-B: min=140.6mV  max=167.5mV  mean=158.0mV
+  SOC_Li   : end-of-charge=0.82%  end-of-discharge=99.90%
+
+i_app = 5.0 A/m^2
+  Charge   : 0.002659 mAh/cm^2
+  Discharge: 0.002657 mAh/cm^2
+  CE       : 99.92%
+  Duration : charge=19.1s  discharge=19.1s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[H2 storage empty]
+  V charge : mean=4.355V  max=4.476V
+  V disch  : mean=2.953V  min=2.791V
+  eta SLM-H: min=-178.3mV  max=101.2mV  mean=-83.8mV
+  eta SLM-B: min=121.9mV  max=130.3mV  mean=127.5mV
+  SOC_Li   : end-of-charge=0.78%  end-of-discharge=99.92%
+
+========================================================================
+END OF RATE STUDY REPORT

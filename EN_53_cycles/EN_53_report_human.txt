@@ -1,0 +1,228 @@
+========================================================================
+  SLMX CELL SIMULATION REPORT — EN_53
+  Generated : 2026-04-29 14:20
+  Cycles    : 5
+========================================================================
+
+MODEL PARAMETERS
+----------------------------------------
+  E0_CATHODE          : 3.5 V vs Li/Li+  (MoS2 intercalation)
+  E0_ANODE            : -0.06 V vs Li/Li+  (Pd/C H+/H2 in NH3)
+  OCV nominal         : ~3.560 V
+  V_cutoff_charge     : 4.5 V
+  V_cutoff_discharge  : 2.5 V
+  eta_BV (each elec.) : 0.35 V  (fixed Butler-Volmer approximation)
+  SLM-H thickness     : 70 um  (H+ selective)
+  SLM-B thickness     : 20 um  (buffer)
+  SLM-Li thickness    : 20 um  (Li+ selective)
+  Grid points (Nx)    : 110
+  Domain length       : 110 um
+
+DIFFUSION COEFFICIENTS  [m^2/s]
+----------------------------------------
+  Species           SLM-H        SLM-B       SLM-Li
+  H+                 2e-8         5e-9        3e-12
+  Li+               1e-11         8e-9       1.2e-8
+  BF4-              1e-15         1e-9        1e-15
+  SO4^2-            1e-15        5e-10        1e-15
+  H2                 5e-9        1e-13        1e-15
+
+CYCLING SUMMARY
+------------------------------------------------------------------------
+   Cyc       Q_chg       Q_dis      CE%   t_chg(s)   t_dis(s)  Charge stop
+  --------------------------------------------------------------------
+     1      0.0027      0.0023    87.5%       95.6       83.7  V_charge > 4.5V (V=4.500V)
+     2      0.0023      0.0021    89.2%       83.7       74.6  V_charge > 4.5V (V=4.500V)
+     3      0.0021      0.0020    96.4%       74.6       72.0  V_charge > 4.5V (V=4.500V)
+     4      0.0020      0.0020    98.8%       72.0       71.1  V_charge > 4.5V (V=4.500V)
+     5      0.0020      0.0020    99.6%       71.1       70.8  V_charge > 4.5V (V=4.500V)
+
+PER-CYCLE DETAIL
+------------------------------------------------------------------------
+
+CYCLE 1
+  Charge   : 0.00266 mAh/cm^2  (Li=0.00266  H=0.00266)
+  Discharge: 0.00232 mAh/cm^2  (Li=0.00232  H=0.00232)
+  CE       : 87.50%
+  Duration : charge=95.6s  discharge=83.7s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  SOC_Li   : end-of-charge=0.88%  end-of-discharge=87.61%
+  V_charge : min=4.158V  max=4.499V  mean=4.355V
+  V_disch  : min=2.887V  max=3.088V  mean=2.971V
+  cH+(x=0) end-of-charge  : 9.79 mM
+  cLi+(x=L) end-of-disch  : 5.01 mM
+  eta(x) snapshot  t=10.0s [charge]  SOC_Li=89.6%
+    SLM-H  (0-70um): min=130.418mV  max=1542536.590mV  mean=710805.149mV
+    SLM-B  (70-90um): min=1572269.340mV  max=2026624.150mV  mean=1785790.020mV
+    SLM-Li (90-110um): min=2066209.074mV  max=2616049.767mV  mean=2380277.014mV
+  eta(x) snapshot  t=30.0s [charge]  SOC_Li=68.9%
+    SLM-H  (0-70um): min=148.570mV  max=1563378.235mV  mean=714052.765mV
+    SLM-B  (70-90um): min=1598656.609mV  max=2108640.723mV  mean=1852844.365mV
+    SLM-Li (90-110um): min=2142975.855mV  max=2657098.424mV  mean=2425686.302mV
+  eta(x) snapshot  t=60.0s [charge]  SOC_Li=37.8%
+    SLM-H  (0-70um): min=163.868mV  max=1432531.640mV  mean=643955.487mV
+    SLM-B  (70-90um): min=1466085.729mV  max=1899087.622mV  mean=1683467.092mV
+    SLM-Li (90-110um): min=1926075.631mV  max=2329424.137mV  mean=2148025.984mV
+  eta(x) snapshot  t=90.0s [charge]  SOC_Li=6.7%
+    SLM-H  (0-70um): min=176.416mV  max=1352772.962mV  mean=605191.857mV
+    SLM-B  (70-90um): min=1384713.684mV  max=1748797.206mV  mean=1568606.982mV
+    SLM-Li (90-110um): min=1770075.504mV  max=2088104.426mV  mean=1945373.109mV
+  eta(x) snapshot  t=10.0s [discharge]  SOC_Li=11.3%
+    SLM-H  (0-70um): min=-2320202.043mV  max=176.698mV  mean=-1021790.636mV
+    SLM-B  (70-90um): min=-2988714.021mV  max=-2372876.448mV  mean=-2687931.598mV
+    SLM-Li (90-110um): min=-3504692.657mV  max=-3023699.214mV  mean=-3291843.044mV
+  eta(x) snapshot  t=30.0s [discharge]  SOC_Li=32.0%
+    SLM-H  (0-70um): min=-2068786.898mV  max=168.511mV  mean=-928713.081mV
+    SLM-B  (70-90um): min=-2682694.260mV  max=-2113600.263mV  mean=-2404829.308mV
+    SLM-Li (90-110um): min=-3187613.975mV  max=-2717066.565mV  mean=-2979384.619mV
+  eta(x) snapshot  t=60.0s [discharge]  SOC_Li=63.1%
+    SLM-H  (0-70um): min=-1755571.872mV  max=155.036mV  mean=-797411.398mV
+    SLM-B  (70-90um): min=-2312731.210mV  max=-1792534.549mV  mean=-2058980.568mV
+    SLM-Li (90-110um): min=-2832388.939mV  max=-2348407.744mV  mean=-2618547.353mV
+
+CYCLE 2
+  Charge   : 0.00232 mAh/cm^2  (Li=0.00232  H=0.00232)
+  Discharge: 0.00207 mAh/cm^2  (Li=0.00207  H=0.00207)
+  CE       : 89.17%
+  Duration : charge=83.7s  discharge=74.6s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  SOC_Li   : end-of-charge=0.90%  end-of-discharge=78.22%
+  V_charge : min=4.289V  max=4.499V  mean=4.371V
+  V_disch  : min=2.914V  max=3.088V  mean=2.980V
+  cH+(x=0) end-of-charge  : 9.60 mM
+  cLi+(x=L) end-of-disch  : 5.07 mM
+  eta(x) snapshot  t=10.0s [charge]  SOC_Li=77.2%
+    SLM-H  (0-70um): min=-2854.231mV  max=1565399.361mV  mean=606236.054mV
+    SLM-B  (70-90um): min=1608621.470mV  max=2235032.267mV  mean=1928945.736mV
+    SLM-Li (90-110um): min=2280231.275mV  max=2931216.222mV  mean=2640071.649mV
+  eta(x) snapshot  t=30.0s [charge]  SOC_Li=56.5%
+    SLM-H  (0-70um): min=156.722mV  max=1751788.951mV  mean=770734.670mV
+    SLM-B  (70-90um): min=1792310.612mV  max=2334857.609mV  mean=2070241.823mV
+    SLM-Li (90-110um): min=2369585.191mV  max=2861637.575mV  mean=2642728.942mV
+  eta(x) snapshot  t=60.0s [charge]  SOC_Li=25.4%
+    SLM-H  (0-70um): min=169.762mV  max=1722509.834mV  mean=774374.437mV
+    SLM-B  (70-90um): min=1760568.780mV  max=2213743.581mV  mean=1993269.908mV
+    SLM-Li (90-110um): min=2240061.605mV  max=2611377.555mV  mean=2446607.622mV
+  eta(x) snapshot  t=10.0s [discharge]  SOC_Li=11.3%
+    SLM-H  (0-70um): min=-2186906.020mV  max=177.135mV  mean=-949827.332mV
+    SLM-B  (70-90um): min=-2856651.473mV  max=-2238293.504mV  mean=-2553614.645mV
+    SLM-Li (90-110um): min=-3400900.838mV  max=-2893079.696mV  mean=-3175439.224mV
+  eta(x) snapshot  t=30.0s [discharge]  SOC_Li=32.0%
+    SLM-H  (0-70um): min=-1949558.290mV  max=168.715mV  mean=-869052.970mV
+    SLM-B  (70-90um): min=-2557289.689mV  max=-1992717.841mV  mean=-2280696.083mV
+    SLM-Li (90-110um): min=-3087680.374mV  max=-2592930.204mV  mean=-2868030.993mV
+  eta(x) snapshot  t=60.0s [discharge]  SOC_Li=63.1%
+    SLM-H  (0-70um): min=-1649664.486mV  max=155.078mV  mean=-746930.892mV
+    SLM-B  (70-90um): min=-2193520.736mV  max=-1684850.387mV  mean=-1944675.726mV
+    SLM-Li (90-110um): min=-2740973.001mV  max=-2230640.906mV  mean=-2514797.836mV
+
+CYCLE 3
+  Charge   : 0.00207 mAh/cm^2  (Li=0.00207  H=0.00207)
+  Discharge: 0.00200 mAh/cm^2  (Li=0.00200  H=0.00200)
+  CE       : 96.44%
+  Duration : charge=74.6s  discharge=72.0s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  SOC_Li   : end-of-charge=0.90%  end-of-discharge=75.48%
+  V_charge : min=4.314V  max=4.489V  mean=4.379V
+  V_disch  : min=2.919V  max=3.088V  mean=2.983V
+  cH+(x=0) end-of-charge  : 9.69 mM
+  cLi+(x=L) end-of-disch  : 5.04 mM
+  eta(x) snapshot  t=10.0s [charge]  SOC_Li=67.9%
+    SLM-H  (0-70um): min=150.764mV  max=1726901.722mV  mean=709514.631mV
+    SLM-B  (70-90um): min=1771578.718mV  max=2409331.385mV  mean=2098159.076mV
+    SLM-Li (90-110um): min=2454606.720mV  max=3102278.607mV  mean=2812997.653mV
+  eta(x) snapshot  t=30.0s [charge]  SOC_Li=47.1%
+    SLM-H  (0-70um): min=160.799mV  max=1824428.463mV  mean=804705.856mV
+    SLM-B  (70-90um): min=1866270.513mV  max=2416670.804mV  mean=2148412.630mV
+    SLM-Li (90-110um): min=2451428.293mV  max=2941130.804mV  mean=2723479.336mV
+  eta(x) snapshot  t=60.0s [charge]  SOC_Li=16.0%
+    SLM-H  (0-70um): min=173.251mV  max=1803793.229mV  mean=811852.069mV
+    SLM-B  (70-90um): min=1843387.734mV  max=2303659.958mV  mean=2079822.712mV
+    SLM-Li (90-110um): min=2330081.015mV  max=2700435.672mV  mean=2536239.723mV
+  eta(x) snapshot  t=10.0s [discharge]  SOC_Li=11.3%
+    SLM-H  (0-70um): min=-2131975.173mV  max=177.044mV  mean=-921389.521mV
+    SLM-B  (70-90um): min=-2796878.505mV  max=-2182606.260mV  mean=-2495814.906mV
+    SLM-Li (90-110um): min=-3342554.010mV  max=-2833338.497mV  mean=-3116407.199mV
+  eta(x) snapshot  t=30.0s [discharge]  SOC_Li=32.0%
+    SLM-H  (0-70um): min=-1905866.428mV  max=168.657mV  mean=-847814.093mV
+    SLM-B  (70-90um): min=-2507696.989mV  max=-1948300.436mV  mean=-2233604.389mV
+    SLM-Li (90-110um): min=-3039339.397mV  max=-2543358.353mV  mean=-2819090.645mV
+  eta(x) snapshot  t=60.0s [discharge]  SOC_Li=63.1%
+    SLM-H  (0-70um): min=-1614115.866mV  max=155.043mV  mean=-730299.416mV
+    SLM-B  (70-90um): min=-2151202.263mV  max=-1648649.914mV  mean=-1905339.463mV
+    SLM-Li (90-110um): min=-2701923.654mV  max=-2188463.078mV  mean=-2474303.790mV
+
+CYCLE 4
+  Charge   : 0.00200 mAh/cm^2  (Li=0.00200  H=0.00200)
+  Discharge: 0.00197 mAh/cm^2  (Li=0.00197  H=0.00197)
+  CE       : 98.79%
+  Duration : charge=72.0s  discharge=71.1s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  SOC_Li   : end-of-charge=0.90%  end-of-discharge=74.57%
+  V_charge : min=4.320V  max=4.493V  mean=4.382V
+  V_disch  : min=2.922V  max=3.088V  mean=2.983V
+  cH+(x=0) end-of-charge  : 9.69 mM
+  cLi+(x=L) end-of-disch  : 5.06 mM
+  eta(x) snapshot  t=10.0s [charge]  SOC_Li=65.1%
+    SLM-H  (0-70um): min=152.198mV  max=1769100.838mV  mean=734997.234mV
+    SLM-B  (70-90um): min=1814237.458mV  max=2456796.488mV  mean=2143322.975mV
+    SLM-Li (90-110um): min=2502208.782mV  max=3150567.246mV  mean=2861055.950mV
+  eta(x) snapshot  t=30.0s [charge]  SOC_Li=44.4%
+    SLM-H  (0-70um): min=161.909mV  max=1847106.817mV  mean=815238.009mV
+    SLM-B  (70-90um): min=1889366.294mV  max=2443208.637mV  mean=2173245.497mV
+    SLM-Li (90-110um): min=2478064.953mV  max=2968324.973mV  mean=2750455.538mV
+  eta(x) snapshot  t=60.0s [charge]  SOC_Li=13.3%
+    SLM-H  (0-70um): min=174.258mV  max=1829177.648mV  mean=823484.805mV
+    SLM-B  (70-90um): min=1869249.915mV  max=2332420.216mV  mean=2107122.129mV
+    SLM-Li (90-110um): min=2358939.218mV  max=2729822.767mV  mean=2565412.074mV
+  eta(x) snapshot  t=10.0s [discharge]  SOC_Li=11.3%
+    SLM-H  (0-70um): min=-2113239.130mV  max=177.008mV  mean=-911684.597mV
+    SLM-B  (70-90um): min=-2776684.491mV  max=-2163618.087mV  mean=-2476233.615mV
+    SLM-Li (90-110um): min=-3322558.072mV  max=-2813128.790mV  mean=-3096300.426mV
+  eta(x) snapshot  t=30.0s [discharge]  SOC_Li=32.0%
+    SLM-H  (0-70um): min=-1891239.630mV  max=168.635mV  mean=-840720.685mV
+    SLM-B  (70-90um): min=-2491306.801mV  max=-1933438.625mV  mean=-2217988.501mV
+    SLM-Li (90-110um): min=-3023106.998mV  max=-2526946.421mV  mean=-2802767.587mV
+  eta(x) snapshot  t=60.0s [discharge]  SOC_Li=63.1%
+    SLM-H  (0-70um): min=-1602303.978mV  max=155.031mV  mean=-724784.248mV
+    SLM-B  (70-90um): min=-2137382.384mV  max=-1636632.910mV  mean=-1892441.994mV
+    SLM-Li (90-110um): min=-2688988.730mV  max=-2174656.840mV  mean=-2460970.508mV
+
+CYCLE 5
+  Charge   : 0.00197 mAh/cm^2  (Li=0.00197  H=0.00197)
+  Discharge: 0.00197 mAh/cm^2  (Li=0.00197  H=0.00197)
+  CE       : 99.58%
+  Duration : charge=71.1s  discharge=70.8s
+  Stop     : charge=[V_charge > 4.5V (V=4.500V)]  discharge=[Li+ at cathode depleted]
+  SOC_Li   : end-of-charge=0.90%  end-of-discharge=74.27%
+  V_charge : min=4.322V  max=4.490V  mean=4.382V
+  V_disch  : min=2.922V  max=3.088V  mean=2.983V
+  cH+(x=0) end-of-charge  : 9.71 mM
+  cLi+(x=L) end-of-disch  : 5.02 mM
+  eta(x) snapshot  t=10.0s [charge]  SOC_Li=64.2%
+    SLM-H  (0-70um): min=152.652mV  max=1782214.137mV  mean=742735.317mV
+    SLM-B  (70-90um): min=1827495.523mV  max=2472109.933mV  mean=2157622.609mV
+    SLM-Li (90-110um): min=2517582.316mV  max=3166214.210mV  mean=2876603.167mV
+  eta(x) snapshot  t=30.0s [charge]  SOC_Li=43.5%
+    SLM-H  (0-70um): min=162.268mV  max=1854633.090mV  mean=818729.191mV
+    SLM-B  (70-90um): min=1897022.322mV  max=2452361.513mV  mean=2181632.516mV
+    SLM-Li (90-110um): min=2487265.686mV  max=2977745.197mV  mean=2759785.479mV
+  eta(x) snapshot  t=60.0s [charge]  SOC_Li=12.4%
+    SLM-H  (0-70um): min=174.588mV  max=1837630.725mV  mean=827354.050mV
+    SLM-B  (70-90um): min=1877849.795mV  max=2342247.627mV  mean=2116303.593mV
+    SLM-Li (90-110um): min=2368815.387mV  max=2739894.698mV  mean=2575401.416mV
+  eta(x) snapshot  t=10.0s [discharge]  SOC_Li=11.3%
+    SLM-H  (0-70um): min=-2106802.546mV  max=176.995mV  mean=-908347.975mV
+    SLM-B  (70-90um): min=-2770068.077mV  max=-2157102.169mV  mean=-2469691.635mV
+    SLM-Li (90-110um): min=-3315989.960mV  max=-2806498.265mV  mean=-3089700.162mV
+  eta(x) snapshot  t=30.0s [discharge]  SOC_Li=32.0%
+    SLM-H  (0-70um): min=-1886240.899mV  max=168.627mV  mean=-838298.506mV
+    SLM-B  (70-90um): min=-2486015.988mV  max=-1928367.951mV  mean=-2212836.551mV
+    SLM-Li (90-110um): min=-3017848.957mV  max=-2521636.422mV  mean=-2797483.987mV
+  eta(x) snapshot  t=60.0s [discharge]  SOC_Li=63.1%
+    SLM-H  (0-70um): min=-1598272.414mV  max=155.026mV  mean=-722903.354mV
+    SLM-B  (70-90um): min=-2132974.024mV  max=-1632541.432mV  mean=-1888231.240mV
+    SLM-Li (90-110um): min=-2684864.832mV  max=-2170235.724mV  mean=-2456712.422mV
+
+========================================================================
+END OF HUMAN REPORT
