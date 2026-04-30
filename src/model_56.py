@@ -183,6 +183,12 @@ def run_simulation(
     os.makedirs(output_dir,exist_ok=True); os.makedirs(frames_dir,exist_ok=True)
     print(f"  output_dir -> {output_dir}")
 
+    # According to PP doc 
+
+    # cathode i0_Li= 10e-5 A/cm^2
+    # anode i0_H = 10e-2 A/cm^2
+    # recomended alpha_H = alpha_Li = 0.5 
+
     Q_Li_max=0.16/0.160*x_max; Q_H2_max=Q_Li_max/2
     i0_H=0.5; alpha_H=0.5; eta_H_mag=0.35
     i0_Li=0.5; alpha_Li=0.5; eta_Li_mag=0.35
@@ -218,6 +224,8 @@ def run_simulation(
             arr[:]=gaussian_filter1d(arr,sigma=2); arr[:]=np.maximum(arr,c_floor)
 
     def bv(i0,eta,alpha,a_ox,a_red):
+        # Butler-Volmer kinetics current expresion 
+
         b=F/(R*T)
         return i0*(a_ox*np.exp(np.clip(alpha*b*eta,-50,50))
                   -a_red*np.exp(np.clip(-(1-alpha)*b*eta,-50,50)))
@@ -1078,6 +1086,12 @@ def generate_text_reports(cycle_data, all_results, output_dir,
         w(f"  Grid points (Nx)    : {Nx}\n")
         w(f"  Domain length       : {L*1e6:.0f} um\n")
         w("\n")
+
+
+        # About the values for H+ diffusion coeff
+        # Dapparent = μ_i*k_B*T/q ???
+        # 2e-8 m^2/s (H+ in SML-H) is 2e-4 cm^2/s, which is "comparable"  
+        # Aquous diffusion (9e-5 cm^2/s) and smaller than Grotthuss diffusion (4e-3 cm^2/s)
 
         # Diffusivities
         w("DIFFUSION COEFFICIENTS  [m^2/s]\n")
