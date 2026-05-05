@@ -1,0 +1,52 @@
+[
+  {
+    "cycle": 1,
+    "Q_charge": 0.0019805555555555457,
+    "Q_discharge": 0.0019805555555555457,
+    "CE_pct": 100.0,
+    "stop_charge": "Full charge (SOC=1)",
+    "stop_discharge": "Full discharge (SOC=1)",
+    "eta_H_mV": 0.21800624301776764,
+    "eta_Li_mV": 100.82561910024236
+  },
+  {
+    "cycle": 2,
+    "Q_charge": 0.0019805555555555457,
+    "Q_discharge": 0.0019805555555555457,
+    "CE_pct": 100.0,
+    "stop_charge": "Full charge (SOC=1)",
+    "stop_discharge": "Full discharge (SOC=1)",
+    "eta_H_mV": 0.21800624301776764,
+    "eta_Li_mV": 100.82561910024236
+  },
+  {
+    "cycle": 3,
+    "Q_charge": 0.0019805555555555457,
+    "Q_discharge": 0.0019805555555555457,
+    "CE_pct": 100.0,
+    "stop_charge": "Full charge (SOC=1)",
+    "stop_discharge": "Full discharge (SOC=1)",
+    "eta_H_mV": 0.21800624301776764,
+    "eta_Li_mV": 100.82561910024236
+  },
+  {
+    "cycle": 4,
+    "Q_charge": 0.0019805555555555457,
+    "Q_discharge": 0.0019805555555555457,
+    "CE_pct": 100.0,
+    "stop_charge": "Full charge (SOC=1)",
+    "stop_discharge": "Full discharge (SOC=1)",
+    "eta_H_mV": 0.21800624301776764,
+    "eta_Li_mV": 100.82561910024236
+  },
+  {
+    "cycle": 5,
+    "Q_charge": 0.0019805555555555457,
+    "Q_discharge": 0.0019805555555555457,
+    "CE_pct": 100.0,
+    "stop_charge": "Full charge (SOC=1)",
+    "stop_discharge": "Full discharge (SOC=1)",
+    "eta_H_mV": 0.21800624301776764,
+    "eta_Li_mV": 100.82561910024236
+  }
+]

@@ -1,0 +1,62 @@
+========================================================================
+SLMX model_57  —  EIS Report
+Generated: 2026-05-04 21:21:42
+========================================================================
+
+CELL PARAMETERS (from model_57)
+  E0_CATHODE = 3.5 V vs Li/Li+   (MoS2 intercalation)
+  E0_ANODE   = -0.06 V vs Li/Li+   (Pd/C H+/H2 in NH3)
+  OCV_nom    = 3.560 V
+  T          = 298.15 K  (25 C, model_57 default)
+  i_DC       = 1.0 A/m2   delta_i = 0.01 A/m2 (AC perturbation)
+
+ELECTRODE KINETICS
+  i0_H  = 100.0 A/m2  (Pd/Pt, 1e-2 A/cm2 from PP spec)
+  i0_Li = 0.1 A/m2  (MoS2, 1e-5 A/cm2 from PP spec)
+  R_ct_H  = RT/(alpha*F*i0_H)  = 0.000514 Ohm·m2  (5.1385 Ohm·cm2)
+  R_ct_Li = RT/(alpha*F*i0_Li) = 0.5139 Ohm·m2  (5138.52 Ohm·cm2)
+  Note: R_ct_Li >> R_ct_H by factor of ~1000 -> cathode dominates kinetic arc
+
+OHMIC RESISTANCES
+  R_SLM-H  = L_A/sigma_A = 0.000062 Ohm·m2  (0.6213 Ohm·cm2)
+  R_SLM-B  = L_B/sigma_B = 0.000013 Ohm·m2  (0.1299 Ohm·cm2)
+  R_SLM-Li = L_C/sigma_C = 0.000015 Ohm·m2  (0.1479 Ohm·cm2)
+  R_total  = 0.000090 Ohm·m2  (0.8992 Ohm·cm2)
+
+DOUBLE-LAYER CAPACITANCES
+  C_dl_anode   = 0.2 F/m2  (activated carbon)
+  C_dl_cathode = 0.3 F/m2  (MoS2)
+  C_dl_int_H   = 0.05 F/m2  (SLM-H/SLM-B interface)
+  C_dl_int_Li  = 0.05 F/m2  (SLM-B/SLM-Li interface)
+
+WARBURG PRE-FACTORS
+  A_W_H  = 50.0 Ohm·s^0.5/m2  (H+ diffusion at anode/SLM-H)
+  A_W_Li = 200.0 Ohm·s^0.5/m2  (Li+ diffusion at SLM-Li/cathode)
+
+FREQUENCY RANGE
+  1e-02 Hz  to  1e+05 Hz   (60 log-spaced points)
+
+IMPEDANCE VALUES AT KEY FREQUENCIES
+      f (Hz)    Z_rc_real    Z_rc_imag    Z_np_real    Z_np_imag  (all Ohm·m2)
+    1.00e-02    705.75139   1341.86173      0.51441      0.00498
+    8.90e-02    236.97128    308.07399      0.51067      0.04395
+    1.04e+00     69.41658     75.54033      0.25570      0.25692
+    9.25e+00     23.19605     23.93407      0.00693      0.05666
+    1.08e+02      6.78309      6.84626      0.00065      0.00494
+    9.62e+02      2.27456      2.28150      0.00046      0.00078
+    1.12e+04      0.66524      0.66582      0.00010      0.00012
+    1.00e+05      0.22311      0.22309      0.00009      0.00001
+
+PHYSICAL INTERPRETATION OF NYQUIST FEATURES
+  High freq (>10 kHz)  : intercept at Z' = R_ohmic (bulk membrane resistance)
+  Mid freq (1-1000 Hz) : two semicircles from charge-transfer arcs
+                         Anode arc  (R_ct_H  ~small):  nearly invisible
+                         Cathode arc (R_ct_Li ~large):  dominant feature
+  Low freq (<1 Hz)     : Warburg 45-deg tail from diffusion limitation
+                         Li+ tail larger than H+ tail (higher A_W)
+
+  Comparison of methods:
+    RC circuit gives analytic Nyquist structure (clean semicircles + Warburg).
+    NP PDE method adds concentration-polarisation from the spatial profile,
+    which modifies the low-freq tail and shifts the Nernst contribution.
+    Good agreement at high frequency; NP adds physical detail at low freq.

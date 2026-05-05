@@ -1,0 +1,113 @@
+======================================================================
+SLMX BATTERY CELL - model_58 SIMULATION REPORT
+Generated: 2026-05-04 17:03:10
+======================================================================
+
+KEY CHANGE vs model_57: Self-consistent BV + Nernst-coupled voltage
+  i0_H=100.0 A/m2  eta_H=0.218 mV  (was 350 mV fixed)
+  i0_Li=0.1 A/m2  eta_Li=100.826 mV  (was 350 mV fixed)
+  Voltage now evolves with NP concentration via Nernst.
+
+CYCLE 1
+--------------------------------------------------
+  CHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.6742 V
+    V_end  = 3.6624 V
+    Stop   = Full charge (SOC=1)
+  DISCHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.4341 V
+    V_end  = 3.4449 V
+    Stop   = Full discharge (SOC=1)
+
+CYCLE 2
+--------------------------------------------------
+  CHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.6733 V
+    V_end  = 3.6791 V
+    Stop   = Full charge (SOC=1)
+  DISCHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.4507 V
+    V_end  = 3.4501 V
+    Stop   = Full discharge (SOC=1)
+
+CYCLE 3
+--------------------------------------------------
+  CHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.6785 V
+    V_end  = 3.6665 V
+    Stop   = Full charge (SOC=1)
+  DISCHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.4382 V
+    V_end  = 3.4537 V
+    Stop   = Full discharge (SOC=1)
+
+CYCLE 4
+--------------------------------------------------
+  CHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.6821 V
+    V_end  = 3.6600 V
+    Stop   = Full charge (SOC=1)
+  DISCHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.4316 V
+    V_end  = 3.4446 V
+    Stop   = Full discharge (SOC=1)
+
+CYCLE 5
+--------------------------------------------------
+  CHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.6729 V
+    V_end  = 3.6716 V
+    Stop   = Full charge (SOC=1)
+  DISCHARGE
+    eta_H  = 0.218 mV
+    eta_Li = 100.826 mV
+    R_ohm  = 131.4286 Ohm.cm2
+    Q      = 0.001981 mAh/cm2
+    V_start= 3.4432 V
+    V_end  = 3.4462 V
+    Stop   = Full discharge (SOC=1)
+
+CYCLE SUMMARY
+ Cyc        Q_chg        Q_dis      CE%  Stop
+--------------------------------------------------------
+   1     0.001981     0.001981    100.0%  Full discharge (SOC=1)
+   2     0.001981     0.001981    100.0%  Full discharge (SOC=1)
+   3     0.001981     0.001981    100.0%  Full discharge (SOC=1)
+   4     0.001981     0.001981    100.0%  Full discharge (SOC=1)
+   5     0.001981     0.001981    100.0%  Full discharge (SOC=1)
