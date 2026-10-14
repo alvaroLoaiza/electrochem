@@ -1,0 +1,54 @@
+========================================================================
+SLMX model_57  --  EIS-B Report  (eis_57_B.py)
+Generated: 2026-06-02 19:33:59
+========================================================================
+
+FIXES RELATIVE TO eis_57.py
+  FIX 1  Nernst phasor: full complex (removed .real on c1 phasors)
+  FIX 2  Warburg coefficients: calibrated from model_57 D and c values
+           A_W_H  = RT/(F^2*sqrt(2*D_H_A)*c_H)  = 8.8762e-05 Ohm*m2*s^0.5
+           A_W_Li = RT/(F^2*sqrt(2*D_Li_C)*c_Li) = 5.7295e-05 Ohm*m2*s^0.5
+           eis_57.py values: A_W_H=50, A_W_Li=200  (off by ~6 orders)
+  FIX 3  solve_banded: scipy.linalg.solve_banded replaces np.linalg.solve
+  FIX 4  Ohmic drop: moved inside frequency loop (phase-consistent)
+
+CELL PARAMETERS
+  E0_CATHODE = 3.5 V  (MoS2)      E0_ANODE = -0.06 V  (Pd/Pt)
+  OCV_nom    = 3.560 V              T = 298.15 K  (25 C)
+  I_DC       = 1.0 A/m2          delta_i = 0.01 A/m2
+
+ELECTRODE KINETICS
+  i0_H  = 100.0 A/m2    R_ct_H  = 0.000514 Ohm*m2
+  i0_Li = 0.1 A/m2    R_ct_Li = 0.5139 Ohm*m2
+  Note: R_ct_Li >> R_ct_H by ~1000x  --> cathode dominates kinetic arc
+
+OHMIC RESISTANCES
+  R_SLM-H  = 0.000062 Ohm*m2  (0.6213 Ohm*cm2)
+  R_SLM-B  = 0.000013 Ohm*m2  (0.1299 Ohm*cm2)
+  R_SLM-Li = 0.000015 Ohm*m2  (0.1479 Ohm*cm2)
+  R_total  = 0.000090 Ohm*m2  (0.8992 Ohm*cm2)
+
+WARBURG COEFFICIENTS  (calibrated from model_57)
+  A_W_H  = 8.8762e-05 Ohm*m2*s^0.5   D_H_SLM-H=2.0e-08 m2/s  c_H=15.0 mol/m3
+  A_W_Li = 5.7295e-05 Ohm*m2*s^0.5   D_Li_SLM-Li=1.20e-08 m2/s  c_Li=30.0 mol/m3
+
+IMPEDANCE AT KEY FREQUENCIES
+      f (Hz)    Z_rc_real    Z_rc_imag    Z_np_real    Z_np_imag  (all Ohm*m2)
+    1.00e-02      0.51482    636.62516      0.51441      0.00498
+    8.90e-02      0.51081     71.61352      0.51067      0.04395
+    1.04e+00      0.25574      6.37949      0.25570      0.25692
+    9.25e+00      0.00694      0.74497      0.00693      0.05666
+    1.08e+02      0.00065      0.06383      0.00065      0.00494
+    9.62e+02      0.00046      0.00740      0.00046      0.00078
+    1.12e+04      0.00010      0.00068      0.00010      0.00012
+    1.00e+05      0.00009      0.00008      0.00009      0.00001
+
+PHYSICAL INTERPRETATION
+  High freq (>10 kHz)  : Z' intercept = R_ohmic (membrane resistance)
+  Mid freq (1-1000 Hz) : two semicircles from BV charge-transfer arcs
+                         Anode arc  (small R_ct_H): nearly invisible
+                         Cathode arc (large R_ct_Li): dominant feature
+  Low freq (<1 Hz)     : Warburg 45-deg tail (diffusion limitation)
+                         A_W values calibrated -- Li+ tail dominates
+  Nernst contribution (NP method, FIX 1): concentration phasor arc
+                         visible at mid-low freq as phase shift vs RC
