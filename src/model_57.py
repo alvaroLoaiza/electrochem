@@ -1276,11 +1276,11 @@ def generate_text_reports(cycle_data, all_results, output_dir,
 # =============================================================================
 if __name__ == "__main__":
     result = run_simulation(
-        mode="charge", i_app=1.0, x_max=0.001, SOC_Li_init=1.0,
+        mode="discharge", i_app=1.0, x_max=0.001, SOC_Li_init=0.05,
         max_sim_time=2000.0, output_dir=None, load_file=None,
         save_frames=True, verbose=True, cycle_label="standalone",
     )
     if result["gif_frames"]:
-        gif_path = os.path.join(result["output_dir"],"animation_charge.gif")
+        gif_path = os.path.join(result["output_dir"],"animation_discharge.gif")
         imageio.mimsave(gif_path,result["gif_frames"],duration=0.4)
         print(f"Animation -> {gif_path}")
