@@ -1,0 +1,59 @@
+============================================================================
+SLMX EN_63 -- EIS report (eis_63.py)
+Generated: 2026-11-11 00:05:45
+============================================================================
+
+DC STATE: C:\Users\zheru\electrochem\EN_63_eis\_dc_state
+  SOC_Li (cathode fill x) = 98.01 %   SOC_H2 = 1.99 %
+  T = 298.15 K   i_ac = 0.01 A/m2
+
+OHMIC (from the state's species, sigma = F^2/RT sum z^2 D c)
+  R SLM-H   =     0.5109 mOhm cm2
+  R SLM-B   =     1.5115 mOhm cm2
+  R SLM-Li  =     1.1530 mOhm cm2
+  R_ohm total =     3.1754 mOhm cm2
+
+CHARGE TRANSFER
+  ETA_MODE=rct: V8 R_ct 15 mOhm cm2 split equally
+  R_ct anode = 7.500 mOhm cm2   C_dl = 0.2 F/m2 (placeholder)
+  R_ct cathode = 7.500 mOhm cm2   C_dl = 0.3 F/m2 (placeholder)
+
+DIFFUSION (finite-length Warburg from model D, c, L)
+  anode side  NH4+ in SLM-H : D=2.00e-08 m2/s c=2997 mol/m3 t=1.0000 R_D=1.16e-16 mOhm cm2 tau=0.00605 s
+  cathode side Li+ in SLM-Li: D=1.20e-08 m2/s c=2032 mol/m3 t=0.9600 R_D=0.001919 mOhm cm2 tau=0.0101 s
+  (R_D includes (1 - t)^2: a layer where the reacting ion carries all the current
+   has no concentration polarisation)
+
+ELECTRODE SOC (chemical) CAPACITANCE
+  cathode dE/dq = 9.363e-06 V/(C/m2) -> C = 1.07e+05 F/m2
+  anode   dE/dq = 4.588e-06 V/(C/m2) -> C = 2.18e+05 F/m2
+
+    f (Hz)       Z1 re      -Z1 im       Z2 re      -Z2 im   (mOhm cm2)
+  1.00e-02     18.1773   2220.3071     17.9760   3341.0236
+  1.03e-01     18.1773    216.3601     17.9738    325.5685
+  1.05e+00     18.1773     21.0835     17.9738     31.7164
+  1.08e+01     18.1772      2.0551     18.0203      2.9986
+  1.11e+02     18.1759      0.2027     18.1322      0.2663
+  9.02e+02     18.1755      0.0407     18.1795      0.0439
+  9.25e+03     18.1736      0.1660     18.1741      0.1671
+  9.50e+04     17.9830      1.6551     17.9830      1.6553
+  9.74e+05      9.8320      7.3020      9.8320      7.3020
+  1.00e+07      3.2962      1.3148      3.2962      1.3148
+
+READING THE SPECTRA
+  High f : intercept at R_ohm (membrane stack).
+  Mid f  : R_ct || C_dl arcs (small with the V8 R_ct = 15 mOhm cm2).
+  Low f  : diffusion (Warburg-like) then a steep capacitive rise: in a dual-ion
+           cell the electrodes AND the electrolyte salt store charge, so there is
+           no DC steady state and Z does not close on the real axis.
+  Mid f  : the anode and cathode arcs merge into one (R_ct C_dl ~0.15-0.2 us each).
+  Method 1 vs 2: identical from 10 MHz to ~1 kHz (same R_ohm, R_ct, C_dl).
+           At low f Method 2 rises more steeply: the NP solve also sees the
+           ELECTROLYTE salt inventory changing (Li+ taken from SLM-Li/SLM-B with
+           no DC steady state -- the dual-ion storage), which the circuit's
+           transmissive Warburg does not include.
+
+LIMITATIONS
+  Single-ion AC diffusion in a fixed ohmic field (no coupled electroneutral AC
+  solve); C_dl are placeholders; V8 conductivities in the spec are ~100-400x
+  lower than the model's (see model_63 output), which would raise R_ohm accordingly.
