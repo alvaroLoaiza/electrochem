@@ -1,0 +1,363 @@
+============================================================================
+  SLMX CELL SIMULATION REPORT -- EN_66
+  Generated : 2026-11-30 12:15
+  Cycles    : 6
+============================================================================
+
+MODEL PARAMETERS
+----------------------------------------------------------------------------
+  E0_CATHODE              : 3.20 V vs Li/Li+                             MoS2 intercalation
+  E0_ANODE                : -0.06 V vs Li/Li+                            H+/H2 (V8 value)
+  E0 difference           : 3.26 V                                       E0_cat - E0_an
+  Cutoffs (chg / dis)     : 3.2 / 2.0 V                                  V8 OCV range
+  Overpotential           : distributed Butler-Volmer, i0 from R_ct = 15 mOhm cm^2 V8 spec R_ct split equally between electrodes (ETA_MODE unused)
+  SLM-H / SLM-B / SLM-Li  : 11 / 20 / 11 um                              Nx = 199
+  Cathode capacity        : 3.90 mAh/cm^2                                15 mg/cm^2 x 260 mAh/g
+  NH3                     : 28 wt%                                       aqueous ammonia (solvent)
+  Temperature             : +25 C                                        equilibria and VT
+  Solver                  : en                                           coupled electroneutral Newton (+ fast NH3 equilibrium)
+  Li+ blocked in SLM-H    : True                                         D = 1e-18 if True
+  Excluded from SLM-Li / cathode: NH4+, OH-                                    blocking D (<= 1e-16 m^2/s), not a partition coefficient
+  Salts SLM-H             : LiX 0 M, (NH4)2SO4 1.5 M                     LiX = LiBF4 (H, B) / LiTFSI (Li)
+  Salts SLM-B             : LiX 2 M, (NH4)2SO4 1.5 M                     LiX = LiBF4 (H, B) / LiTFSI (Li)
+  Salts SLM-Li            : LiX 1 M, (NH4)2SO4 0 M                       LiX = LiBF4 (H, B) / LiTFSI (Li)
+  Cathode (porous)        : 30 um, eps = 0.25, 60 nodes                  D_eff = D eps^1.5 (Bruggeman)
+  Cathode pore electrolyte: NH3 + LiX 1 M                                non-aqueous, as SLM-Li (salt conc. PLACEHOLDER)
+  Cathode kinetics        : BV, i0 = 3.43e+04 A/m^2 (geometric)          from V8 R_ct (cathode half); local Nernst U(x_Li)
+  Anode (porous)          : 27 um, eps = 0.33, 55 nodes                  D_eff = D eps^1.5; aqueous D
+  Anode pore electrolyte  : 28 wt% NH3(aq) + (NH4)2SO4 1.5 M             acid-base equilibria on
+  Anode kinetics          : BV, i0 = 3.43e+04 A/m^2 (geometric)          local Nernst in stored H and NH4+
+
+DIFFUSION COEFFICIENTS [m^2/s]
+----------------------------------------------------------------------------
+  Species                  SLM-H       SLM-B      SLM-Li
+  NH4+                   2.0e-08     5.0e-09     1.0e-18
+  OH-                    2.0e-09     2.0e-09     1.0e-18
+  NH3                    1.5e-09     1.5e-09     1.0e-10
+  Li+                    1.0e-18     8.0e-09     1.2e-08
+  A- (BF4-/TFSI-)        1.0e-09     1.0e-09     5.0e-10
+  SO4^2-                 5.0e-10     5.0e-10     1.0e-15
+  H2                     5.0e-09     1.0e-13     1.0e-15
+
+INITIAL CONDUCTIVITY (model vs V8 spec at -20 C)
+----------------------------------------------------------------------------
+  SLM-H    model 2.366e+00 S/cm   spec 6.0e-03 S/cm
+  SLM-B    model 1.352e+00 S/cm   spec 4.2e-03 S/cm
+  SLM-Li   model 4.694e-01 S/cm   spec 2.5e-02 S/cm
+  R_ohmic (model) = 4.29 mOhm cm^2
+
+CYCLING SUMMARY
+----------------------------------------------------------------------------
+   Cyc     Q_chg     Q_dis     CE%  t_chg(h)  t_dis(h)  stops (chg | dis)
+     1   0.21644   0.21623   99.9%     2.164     2.162  V_charge > 3.2V (V=3.200V) | H2 storage empty
+     2   0.21788   0.21789  100.0%     2.179     2.179  V_charge > 3.2V (V=3.200V) | H2 storage empty
+     3   0.21872   0.21872  100.0%     2.187     2.187  V_charge > 3.2V (V=3.200V) | H2 storage empty
+     4   0.21916   0.21916  100.0%     2.192     2.192  V_charge > 3.2V (V=3.200V) | H2 storage empty
+     5   0.21944   0.21944  100.0%     2.194     2.194  V_charge > 3.2V (V=3.200V) | H2 storage empty
+     6   0.21955   0.21955  100.0%     2.196     2.196  V_charge > 3.2V (V=3.200V) | H2 storage empty
+
+PER-CYCLE DETAIL
+----------------------------------------------------------------------------
+
+CYCLE 1
+  Charge    : 0.21644 mAh/cm^2 in 2.164 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21623 mAh/cm^2 in 2.162 h  [H2 storage empty]
+  CE        : 99.90%
+  SOC_Li    : end of charge 94.45%  end of discharge 99.99%
+  V_charge  : min 2.854 V  max 3.200 V  mean 3.129 V
+  V_disch   : min 2.879 V  max 3.200 V  mean 3.126 V
+  pH anode  : end of charge 10.332
+  pH anode  : end of discharge 9.908
+  snapshot t=0.217 h [charge] SOC_Li=99.44%
+    SLM-H   mean c (M): Li+ 0.001  NH4+ 3.089  A- 0.765  SO4 1.162  pH 9.93
+    SLM-B   mean c (M): Li+ 1.985  NH4+ 2.505  A- 0.943  SO4 1.774  pH 10.02
+    SLM-Li  mean c (M): Li+ 1.512  NH4+ 0.001  A- 1.274  SO4 0.119
+  snapshot t=0.541 h [charge] SOC_Li=98.61%
+    SLM-H   mean c (M): Li+ 0.002  NH4+ 2.827  A- 0.707  SO4 1.061  pH 9.97
+    SLM-B   mean c (M): Li+ 2.412  NH4+ 2.164  A- 0.924  SO4 1.826  pH 10.09
+    SLM-Li  mean c (M): Li+ 1.747  NH4+ 0.002  A- 1.330  SO4 0.209
+  snapshot t=1.082 h [charge] SOC_Li=97.23%
+    SLM-H   mean c (M): Li+ 0.004  NH4+ 2.366  A- 0.614  SO4 0.878  pH 10.06
+    SLM-B   mean c (M): Li+ 3.148  NH4+ 1.616  A- 0.899  SO4 1.932  pH 10.23
+    SLM-Li  mean c (M): Li+ 2.114  NH4+ 0.003  A- 1.415  SO4 0.351
+  snapshot t=1.624 h [charge] SOC_Li=95.84%
+    SLM-H   mean c (M): Li+ 0.007  NH4+ 1.866  A- 0.525  SO4 0.674  pH 10.17
+    SLM-B   mean c (M): Li+ 3.892  NH4+ 1.106  A- 0.886  SO4 2.056  pH 10.40
+    SLM-Li  mean c (M): Li+ 2.477  NH4+ 0.004  A- 1.484  SO4 0.498
+  snapshot t=2.164 h [charge] SOC_Li=94.45%
+    SLM-H   mean c (M): Li+ 0.011  NH4+ 1.317  A- 0.435  SO4 0.447  pH 10.33
+    SLM-B   mean c (M): Li+ 4.633  NH4+ 0.647  A- 0.883  SO4 2.198  pH 10.64
+    SLM-Li  mean c (M): Li+ 2.846  NH4+ 0.005  A- 1.542  SO4 0.655
+  snapshot t=0.216 h [discharge] SOC_Li=95.00%
+    SLM-H   mean c (M): Li+ 0.012  NH4+ 1.541  A- 0.484  SO4 0.535  pH 10.26
+    SLM-B   mean c (M): Li+ 4.256  NH4+ 0.824  A- 0.905  SO4 2.088  pH 10.53
+    SLM-Li  mean c (M): Li+ 2.839  NH4+ 0.005  A- 1.455  SO4 0.694
+  snapshot t=0.541 h [discharge] SOC_Li=95.84%
+    SLM-H   mean c (M): Li+ 0.014  NH4+ 1.860  A- 0.558  SO4 0.658  pH 10.17
+    SLM-B   mean c (M): Li+ 3.721  NH4+ 1.110  A- 0.934  SO4 1.949  pH 10.40
+    SLM-Li  mean c (M): Li+ 2.774  NH4+ 0.005  A- 1.334  SO4 0.722
+  snapshot t=1.081 h [discharge] SOC_Li=97.22%
+    SLM-H   mean c (M): Li+ 0.017  NH4+ 2.345  A- 0.683  SO4 0.839  pH 10.06
+    SLM-B   mean c (M): Li+ 2.879  NH4+ 1.630  A- 0.983  SO4 1.763  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.591  NH4+ 0.006  A- 1.143  SO4 0.727
+  snapshot t=1.621 h [discharge] SOC_Li=98.61%
+    SLM-H   mean c (M): Li+ 0.018  NH4+ 2.789  A- 0.815  SO4 0.996  pH 9.98
+    SLM-B   mean c (M): Li+ 2.086  NH4+ 2.191  A- 1.037  SO4 1.620  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.340  NH4+ 0.008  A- 0.951  SO4 0.698
+  snapshot t=2.161 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.020  NH4+ 3.206  A- 0.958  SO4 1.134  pH 9.91
+    SLM-B   mean c (M): Li+ 1.343  NH4+ 2.779  A- 1.105  SO4 1.509  pH 9.97
+    SLM-Li  mean c (M): Li+ 2.024  NH4+ 0.010  A- 0.744  SO4 0.645
+
+CYCLE 2
+  Charge    : 0.21788 mAh/cm^2 in 2.179 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21789 mAh/cm^2 in 2.179 h  [H2 storage empty]
+  CE        : 100.00%
+  SOC_Li    : end of charge 94.41%  end of discharge 99.99%
+  V_charge  : min 2.883 V  max 3.200 V  mean 3.126 V
+  V_disch   : min 2.874 V  max 3.200 V  mean 3.125 V
+  pH anode  : end of charge 10.337
+  pH anode  : end of discharge 9.910
+  snapshot t=0.218 h [charge] SOC_Li=99.43%
+    SLM-H   mean c (M): Li+ 0.020  NH4+ 3.042  A- 0.894  SO4 1.084  pH 9.94
+    SLM-B   mean c (M): Li+ 1.653  NH4+ 2.538  A- 1.072  SO4 1.559  pH 10.01
+    SLM-Li  mean c (M): Li+ 2.117  NH4+ 0.010  A- 0.845  SO4 0.641
+  snapshot t=0.545 h [charge] SOC_Li=98.60%
+    SLM-H   mean c (M): Li+ 0.021  NH4+ 2.787  A- 0.811  SO4 0.999  pH 9.98
+    SLM-B   mean c (M): Li+ 2.115  NH4+ 2.183  A- 1.034  SO4 1.632  pH 10.09
+    SLM-Li  mean c (M): Li+ 2.279  NH4+ 0.012  A- 0.968  SO4 0.662
+  snapshot t=1.089 h [charge] SOC_Li=97.20%
+    SLM-H   mean c (M): Li+ 0.022  NH4+ 2.336  A- 0.688  SO4 0.835  pH 10.07
+    SLM-B   mean c (M): Li+ 2.886  NH4+ 1.620  A- 0.992  SO4 1.757  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.572  NH4+ 0.013  A- 1.127  SO4 0.729
+  snapshot t=1.634 h [charge] SOC_Li=95.81%
+    SLM-H   mean c (M): Li+ 0.025  NH4+ 1.843  A- 0.577  SO4 0.646  pH 10.18
+    SLM-B   mean c (M): Li+ 3.656  NH4+ 1.098  A- 0.968  SO4 1.893  pH 10.40
+    SLM-Li  mean c (M): Li+ 2.883  NH4+ 0.014  A- 1.251  SO4 0.823
+  snapshot t=2.178 h [charge] SOC_Li=94.41%
+    SLM-H   mean c (M): Li+ 0.028  NH4+ 1.298  A- 0.466  SO4 0.430  pH 10.34
+    SLM-B   mean c (M): Li+ 4.419  NH4+ 0.629  A- 0.959  SO4 2.044  pH 10.65
+    SLM-Li  mean c (M): Li+ 3.214  NH4+ 0.014  A- 1.353  SO4 0.937
+  snapshot t=0.218 h [discharge] SOC_Li=94.97%
+    SLM-H   mean c (M): Li+ 0.029  NH4+ 1.522  A- 0.520  SO4 0.515  pH 10.27
+    SLM-B   mean c (M): Li+ 4.053  NH4+ 0.811  A- 0.976  SO4 1.944  pH 10.54
+    SLM-Li  mean c (M): Li+ 3.186  NH4+ 0.014  A- 1.273  SO4 0.963
+  snapshot t=0.545 h [discharge] SOC_Li=95.81%
+    SLM-H   mean c (M): Li+ 0.031  NH4+ 1.837  A- 0.600  SO4 0.634  pH 10.18
+    SLM-B   mean c (M): Li+ 3.532  NH4+ 1.103  A- 0.999  SO4 1.818  pH 10.40
+    SLM-Li  mean c (M): Li+ 3.095  NH4+ 0.014  A- 1.164  SO4 0.973
+  snapshot t=1.089 h [discharge] SOC_Li=97.20%
+    SLM-H   mean c (M): Li+ 0.033  NH4+ 2.320  A- 0.732  SO4 0.811  pH 10.07
+    SLM-B   mean c (M): Li+ 2.707  NH4+ 1.633  A- 1.039  SO4 1.650  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.876  NH4+ 0.015  A- 0.990  SO4 0.951
+  snapshot t=1.634 h [discharge] SOC_Li=98.60%
+    SLM-H   mean c (M): Li+ 0.035  NH4+ 2.763  A- 0.868  SO4 0.965  pH 9.98
+    SLM-B   mean c (M): Li+ 1.927  NH4+ 2.202  A- 1.088  SO4 1.521  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.594  NH4+ 0.017  A- 0.813  SO4 0.899
+  snapshot t=2.178 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.035  NH4+ 3.180  A- 1.014  SO4 1.101  pH 9.91
+    SLM-B   mean c (M): Li+ 1.199  NH4+ 2.798  A- 1.153  SO4 1.422  pH 9.97
+    SLM-Li  mean c (M): Li+ 2.249  NH4+ 0.018  A- 0.618  SO4 0.825
+
+CYCLE 3
+  Charge    : 0.21872 mAh/cm^2 in 2.187 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21872 mAh/cm^2 in 2.187 h  [H2 storage empty]
+  CE        : 100.00%
+  SOC_Li    : end of charge 94.39%  end of discharge 99.99%
+  V_charge  : min 2.880 V  max 3.200 V  mean 3.125 V
+  V_disch   : min 2.872 V  max 3.200 V  mean 3.124 V
+  pH anode  : end of charge 10.340
+  pH anode  : end of discharge 9.912
+  snapshot t=0.218 h [charge] SOC_Li=99.43%
+    SLM-H   mean c (M): Li+ 0.036  NH4+ 3.019  A- 0.946  SO4 1.054  pH 9.94
+    SLM-B   mean c (M): Li+ 1.510  NH4+ 2.554  A- 1.118  SO4 1.473  pH 10.01
+    SLM-Li  mean c (M): Li+ 2.333  NH4+ 0.019  A- 0.725  SO4 0.814
+  snapshot t=0.546 h [charge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.036  NH4+ 2.767  A- 0.856  SO4 0.973  pH 9.98
+    SLM-B   mean c (M): Li+ 1.976  NH4+ 2.195  A- 1.078  SO4 1.547  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.484  NH4+ 0.020  A- 0.858  SO4 0.823
+  snapshot t=1.093 h [charge] SOC_Li=97.19%
+    SLM-H   mean c (M): Li+ 0.037  NH4+ 2.318  A- 0.723  SO4 0.816  pH 10.07
+    SLM-B   mean c (M): Li+ 2.757  NH4+ 1.624  A- 1.032  SO4 1.674  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.760  NH4+ 0.021  A- 1.033  SO4 0.874
+  snapshot t=1.641 h [charge] SOC_Li=95.79%
+    SLM-H   mean c (M): Li+ 0.040  NH4+ 1.829  A- 0.602  SO4 0.633  pH 10.18
+    SLM-B   mean c (M): Li+ 3.537  NH4+ 1.094  A- 1.005  SO4 1.812  pH 10.41
+    SLM-Li  mean c (M): Li+ 3.056  NH4+ 0.022  A- 1.172  SO4 0.953
+  snapshot t=2.187 h [charge] SOC_Li=94.39%
+    SLM-H   mean c (M): Li+ 0.043  NH4+ 1.286  A- 0.481  SO4 0.424  pH 10.34
+    SLM-B   mean c (M): Li+ 4.308  NH4+ 0.619  A- 0.996  SO4 1.965  pH 10.66
+    SLM-Li  mean c (M): Li+ 3.373  NH4+ 0.022  A- 1.288  SO4 1.053
+  snapshot t=0.218 h [discharge] SOC_Li=94.95%
+    SLM-H   mean c (M): Li+ 0.044  NH4+ 1.508  A- 0.538  SO4 0.507  pH 10.27
+    SLM-B   mean c (M): Li+ 3.948  NH4+ 0.802  A- 1.010  SO4 1.870  pH 10.55
+    SLM-Li  mean c (M): Li+ 3.336  NH4+ 0.022  A- 1.210  SO4 1.074
+  snapshot t=0.546 h [discharge] SOC_Li=95.79%
+    SLM-H   mean c (M): Li+ 0.045  NH4+ 1.822  A- 0.621  SO4 0.623  pH 10.18
+    SLM-B   mean c (M): Li+ 3.433  NH4+ 1.098  A- 1.030  SO4 1.750  pH 10.40
+    SLM-Li  mean c (M): Li+ 3.235  NH4+ 0.023  A- 1.104  SO4 1.077
+  snapshot t=1.093 h [discharge] SOC_Li=97.19%
+    SLM-H   mean c (M): Li+ 0.047  NH4+ 2.304  A- 0.757  SO4 0.797  pH 10.07
+    SLM-B   mean c (M): Li+ 2.615  NH4+ 1.634  A- 1.067  SO4 1.591  pH 10.22
+    SLM-Li  mean c (M): Li+ 3.000  NH4+ 0.023  A- 0.934  SO4 1.045
+  snapshot t=1.641 h [discharge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.048  NH4+ 2.747  A- 0.896  SO4 0.950  pH 9.99
+    SLM-B   mean c (M): Li+ 1.841  NH4+ 2.209  A- 1.114  SO4 1.468  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.703  NH4+ 0.025  A- 0.761  SO4 0.984
+  snapshot t=2.186 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.049  NH4+ 3.164  A- 1.045  SO4 1.084  pH 9.91
+    SLM-B   mean c (M): Li+ 1.120  NH4+ 2.808  A- 1.177  SO4 1.375  pH 9.97
+    SLM-Li  mean c (M): Li+ 2.344  NH4+ 0.026  A- 0.568  SO4 0.901
+
+CYCLE 4
+  Charge    : 0.21916 mAh/cm^2 in 2.192 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21916 mAh/cm^2 in 2.192 h  [H2 storage empty]
+  CE        : 100.00%
+  SOC_Li    : end of charge 94.37%  end of discharge 99.99%
+  V_charge  : min 2.878 V  max 3.200 V  mean 3.125 V
+  V_disch   : min 2.875 V  max 3.200 V  mean 3.123 V
+  pH anode  : end of charge 10.341
+  pH anode  : end of discharge 9.913
+  snapshot t=0.220 h [charge] SOC_Li=99.43%
+    SLM-H   mean c (M): Li+ 0.049  NH4+ 3.003  A- 0.974  SO4 1.039  pH 9.94
+    SLM-B   mean c (M): Li+ 1.435  NH4+ 2.561  A- 1.141  SO4 1.427  pH 10.01
+    SLM-Li  mean c (M): Li+ 2.425  NH4+ 0.027  A- 0.678  SO4 0.887
+  snapshot t=0.548 h [charge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.049  NH4+ 2.752  A- 0.880  SO4 0.961  pH 9.99
+    SLM-B   mean c (M): Li+ 1.902  NH4+ 2.200  A- 1.100  SO4 1.501  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.571  NH4+ 0.028  A- 0.814  SO4 0.892
+  snapshot t=1.096 h [charge] SOC_Li=97.18%
+    SLM-H   mean c (M): Li+ 0.050  NH4+ 2.306  A- 0.742  SO4 0.807  pH 10.07
+    SLM-B   mean c (M): Li+ 2.687  NH4+ 1.625  A- 1.053  SO4 1.629  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.839  NH4+ 0.029  A- 0.997  SO4 0.936
+  snapshot t=1.643 h [charge] SOC_Li=95.78%
+    SLM-H   mean c (M): Li+ 0.052  NH4+ 1.819  A- 0.617  SO4 0.627  pH 10.18
+    SLM-B   mean c (M): Li+ 3.470  NH4+ 1.092  A- 1.025  SO4 1.768  pH 10.41
+    SLM-Li  mean c (M): Li+ 3.128  NH4+ 0.030  A- 1.141  SO4 1.008
+  snapshot t=2.191 h [charge] SOC_Li=94.38%
+    SLM-H   mean c (M): Li+ 0.055  NH4+ 1.278  A- 0.490  SO4 0.421  pH 10.35
+    SLM-B   mean c (M): Li+ 4.245  NH4+ 0.614  A- 1.016  SO4 1.922  pH 10.67
+    SLM-Li  mean c (M): Li+ 3.440  NH4+ 0.030  A- 1.265  SO4 1.102
+  snapshot t=0.220 h [discharge] SOC_Li=94.94%
+    SLM-H   mean c (M): Li+ 0.056  NH4+ 1.500  A- 0.549  SO4 0.503  pH 10.27
+    SLM-B   mean c (M): Li+ 3.886  NH4+ 0.799  A- 1.029  SO4 1.828  pH 10.55
+    SLM-Li  mean c (M): Li+ 3.399  NH4+ 0.030  A- 1.187  SO4 1.121
+  snapshot t=0.548 h [discharge] SOC_Li=95.78%
+    SLM-H   mean c (M): Li+ 0.058  NH4+ 1.813  A- 0.634  SO4 0.618  pH 10.19
+    SLM-B   mean c (M): Li+ 3.376  NH4+ 1.096  A- 1.047  SO4 1.712  pH 10.40
+    SLM-Li  mean c (M): Li+ 3.292  NH4+ 0.030  A- 1.081  SO4 1.121
+  snapshot t=1.096 h [discharge] SOC_Li=97.19%
+    SLM-H   mean c (M): Li+ 0.059  NH4+ 2.294  A- 0.772  SO4 0.791  pH 10.07
+    SLM-B   mean c (M): Li+ 2.562  NH4+ 1.635  A- 1.083  SO4 1.557  pH 10.22
+    SLM-Li  mean c (M): Li+ 3.050  NH4+ 0.031  A- 0.912  SO4 1.084
+  snapshot t=1.643 h [discharge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.060  NH4+ 2.736  A- 0.913  SO4 0.942  pH 9.99
+    SLM-B   mean c (M): Li+ 1.794  NH4+ 2.212  A- 1.128  SO4 1.439  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.746  NH4+ 0.032  A- 0.739  SO4 1.019
+  snapshot t=2.190 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.060  NH4+ 3.153  A- 1.063  SO4 1.075  pH 9.92
+    SLM-B   mean c (M): Li+ 1.077  NH4+ 2.813  A- 1.191  SO4 1.349  pH 9.97
+    SLM-Li  mean c (M): Li+ 2.379  NH4+ 0.033  A- 0.546  SO4 0.933
+
+CYCLE 5
+  Charge    : 0.21944 mAh/cm^2 in 2.194 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21944 mAh/cm^2 in 2.194 h  [H2 storage empty]
+  CE        : 100.00%
+  SOC_Li    : end of charge 94.37%  end of discharge 99.99%
+  V_charge  : min 2.877 V  max 3.200 V  mean 3.124 V
+  V_disch   : min 2.874 V  max 3.200 V  mean 3.123 V
+  pH anode  : end of charge 10.343
+  pH anode  : end of discharge 9.914
+  snapshot t=0.220 h [charge] SOC_Li=99.43%
+    SLM-H   mean c (M): Li+ 0.060  NH4+ 2.993  A- 0.991  SO4 1.031  pH 9.94
+    SLM-B   mean c (M): Li+ 1.390  NH4+ 2.565  A- 1.154  SO4 1.401  pH 10.01
+    SLM-Li  mean c (M): Li+ 2.459  NH4+ 0.034  A- 0.658  SO4 0.918
+  snapshot t=0.549 h [charge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.061  NH4+ 2.742  A- 0.895  SO4 0.954  pH 9.99
+    SLM-B   mean c (M): Li+ 1.860  NH4+ 2.203  A- 1.113  SO4 1.475  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.604  NH4+ 0.035  A- 0.797  SO4 0.921
+  snapshot t=1.098 h [charge] SOC_Li=97.18%
+    SLM-H   mean c (M): Li+ 0.061  NH4+ 2.297  A- 0.755  SO4 0.802  pH 10.07
+    SLM-B   mean c (M): Li+ 2.646  NH4+ 1.625  A- 1.065  SO4 1.603  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.870  NH4+ 0.036  A- 0.982  SO4 0.962
+  snapshot t=1.646 h [charge] SOC_Li=95.77%
+    SLM-H   mean c (M): Li+ 0.063  NH4+ 1.811  A- 0.626  SO4 0.624  pH 10.19
+    SLM-B   mean c (M): Li+ 3.432  NH4+ 1.090  A- 1.038  SO4 1.742  pH 10.41
+    SLM-Li  mean c (M): Li+ 3.157  NH4+ 0.037  A- 1.131  SO4 1.031
+  snapshot t=2.193 h [charge] SOC_Li=94.37%
+    SLM-H   mean c (M): Li+ 0.066  NH4+ 1.272  A- 0.496  SO4 0.421  pH 10.35
+    SLM-B   mean c (M): Li+ 4.208  NH4+ 0.611  A- 1.028  SO4 1.895  pH 10.67
+    SLM-Li  mean c (M): Li+ 3.466  NH4+ 0.037  A- 1.257  SO4 1.123
+  snapshot t=0.220 h [discharge] SOC_Li=94.93%
+    SLM-H   mean c (M): Li+ 0.067  NH4+ 1.493  A- 0.557  SO4 0.502  pH 10.28
+    SLM-B   mean c (M): Li+ 3.851  NH4+ 0.796  A- 1.040  SO4 1.803  pH 10.55
+    SLM-Li  mean c (M): Li+ 3.423  NH4+ 0.037  A- 1.179  SO4 1.140
+  snapshot t=0.549 h [discharge] SOC_Li=95.78%
+    SLM-H   mean c (M): Li+ 0.068  NH4+ 1.807  A- 0.643  SO4 0.616  pH 10.19
+    SLM-B   mean c (M): Li+ 3.341  NH4+ 1.095  A- 1.058  SO4 1.689  pH 10.40
+    SLM-Li  mean c (M): Li+ 3.313  NH4+ 0.037  A- 1.072  SO4 1.139
+  snapshot t=1.098 h [discharge] SOC_Li=97.18%
+    SLM-H   mean c (M): Li+ 0.070  NH4+ 2.287  A- 0.783  SO4 0.787  pH 10.08
+    SLM-B   mean c (M): Li+ 2.530  NH4+ 1.635  A- 1.092  SO4 1.536  pH 10.22
+    SLM-Li  mean c (M): Li+ 3.066  NH4+ 0.037  A- 0.903  SO4 1.100
+  snapshot t=1.646 h [discharge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.070  NH4+ 2.729  A- 0.924  SO4 0.937  pH 9.99
+    SLM-B   mean c (M): Li+ 1.763  NH4+ 2.214  A- 1.138  SO4 1.420  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.758  NH4+ 0.038  A- 0.730  SO4 1.033
+  snapshot t=2.193 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.070  NH4+ 3.145  A- 1.076  SO4 1.070  pH 9.92
+    SLM-B   mean c (M): Li+ 1.049  NH4+ 2.816  A- 1.200  SO4 1.332  pH 9.96
+    SLM-Li  mean c (M): Li+ 2.388  NH4+ 0.040  A- 0.536  SO4 0.946
+
+CYCLE 6
+  Charge    : 0.21955 mAh/cm^2 in 2.196 h  [V_charge > 3.2V (V=3.200V)]
+  Discharge : 0.21955 mAh/cm^2 in 2.196 h  [H2 storage empty]
+  CE        : 100.00%
+  SOC_Li    : end of charge 94.36%  end of discharge 99.99%
+  V_charge  : min 2.876 V  max 3.200 V  mean 3.124 V
+  V_disch   : min 2.870 V  max 3.200 V  mean 3.123 V
+  pH anode  : end of charge 10.344
+  pH anode  : end of discharge 9.914
+  snapshot t=0.220 h [charge] SOC_Li=99.43%
+    SLM-H   mean c (M): Li+ 0.070  NH4+ 2.985  A- 1.002  SO4 1.027  pH 9.94
+    SLM-B   mean c (M): Li+ 1.362  NH4+ 2.568  A- 1.163  SO4 1.384  pH 10.01
+    SLM-Li  mean c (M): Li+ 2.468  NH4+ 0.041  A- 0.649  SO4 0.930
+  snapshot t=0.549 h [charge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.071  NH4+ 2.735  A- 0.905  SO4 0.950  pH 9.99
+    SLM-B   mean c (M): Li+ 1.832  NH4+ 2.205  A- 1.121  SO4 1.458  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.613  NH4+ 0.042  A- 0.789  SO4 0.933
+  snapshot t=1.098 h [charge] SOC_Li=97.18%
+    SLM-H   mean c (M): Li+ 0.071  NH4+ 2.291  A- 0.763  SO4 0.800  pH 10.07
+    SLM-B   mean c (M): Li+ 2.618  NH4+ 1.626  A- 1.073  SO4 1.585  pH 10.22
+    SLM-Li  mean c (M): Li+ 2.878  NH4+ 0.042  A- 0.977  SO4 0.972
+  snapshot t=1.646 h [charge] SOC_Li=95.77%
+    SLM-H   mean c (M): Li+ 0.073  NH4+ 1.807  A- 0.633  SO4 0.623  pH 10.19
+    SLM-B   mean c (M): Li+ 3.404  NH4+ 1.089  A- 1.046  SO4 1.724  pH 10.41
+    SLM-Li  mean c (M): Li+ 3.165  NH4+ 0.043  A- 1.127  SO4 1.040
+  snapshot t=2.195 h [charge] SOC_Li=94.37%
+    SLM-H   mean c (M): Li+ 0.075  NH4+ 1.267  A- 0.501  SO4 0.421  pH 10.35
+    SLM-B   mean c (M): Li+ 4.183  NH4+ 0.608  A- 1.037  SO4 1.877  pH 10.67
+    SLM-Li  mean c (M): Li+ 3.474  NH4+ 0.043  A- 1.256  SO4 1.130
+  snapshot t=0.220 h [discharge] SOC_Li=94.93%
+    SLM-H   mean c (M): Li+ 0.076  NH4+ 1.488  A- 0.562  SO4 0.501  pH 10.28
+    SLM-B   mean c (M): Li+ 3.826  NH4+ 0.794  A- 1.049  SO4 1.786  pH 10.55
+    SLM-Li  mean c (M): Li+ 3.429  NH4+ 0.043  A- 1.177  SO4 1.147
+  snapshot t=0.549 h [discharge] SOC_Li=95.77%
+    SLM-H   mean c (M): Li+ 0.078  NH4+ 1.801  A- 0.649  SO4 0.615  pH 10.19
+    SLM-B   mean c (M): Li+ 3.318  NH4+ 1.094  A- 1.066  SO4 1.673  pH 10.41
+    SLM-Li  mean c (M): Li+ 3.317  NH4+ 0.043  A- 1.070  SO4 1.145
+  snapshot t=1.098 h [discharge] SOC_Li=97.18%
+    SLM-H   mean c (M): Li+ 0.079  NH4+ 2.281  A- 0.790  SO4 0.785  pH 10.08
+    SLM-B   mean c (M): Li+ 2.509  NH4+ 1.635  A- 1.100  SO4 1.522  pH 10.22
+    SLM-Li  mean c (M): Li+ 3.069  NH4+ 0.043  A- 0.901  SO4 1.106
+  snapshot t=1.646 h [discharge] SOC_Li=98.59%
+    SLM-H   mean c (M): Li+ 0.080  NH4+ 2.722  A- 0.932  SO4 0.934  pH 9.99
+    SLM-B   mean c (M): Li+ 1.744  NH4+ 2.214  A- 1.144  SO4 1.407  pH 10.08
+    SLM-Li  mean c (M): Li+ 2.759  NH4+ 0.044  A- 0.726  SO4 1.038
+  snapshot t=2.195 h [discharge] SOC_Li=99.99%
+    SLM-H   mean c (M): Li+ 0.079  NH4+ 3.139  A- 1.085  SO4 1.067  pH 9.92
+    SLM-B   mean c (M): Li+ 1.030  NH4+ 2.818  A- 1.207  SO4 1.320  pH 9.96
+    SLM-Li  mean c (M): Li+ 2.385  NH4+ 0.046  A- 0.531  SO4 0.950
+
+============================================================================
+END OF HUMAN REPORT
